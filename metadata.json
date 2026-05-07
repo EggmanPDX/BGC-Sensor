@@ -1,0 +1,5 @@
+{
+  "name": "Sensor",
+  "description": "An 'Always-On' RAPID Consultant for Managers that turns unstructured chat patterns into structured leadership actions while preserving privacy.",
+  "requestFramePermissions": []
+}

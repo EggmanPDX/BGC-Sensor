@@ -1,0 +1,141 @@
+import React from 'react';
+import { TeamMember } from '../types';
+
+interface TeamPulseProps {
+  members: TeamMember[];
+}
+
+export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
+  
+  // Sort members by Risk (lowest morale first) to highlight attention needs
+  const sortedMembers = [...members].sort((a, b) => a.metrics.morale - b.metrics.morale);
+
+  const getBarColor = (score: number) => {
+    if (score < 50) return 'bg-red-500';
+    if (score < 70) return 'bg-amber-400';
+    return 'bg-emerald-500';
+  };
+
+  const getTrendIcon = (trend: 'stable' | 'declining' | 'improving') => {
+    switch (trend) {
+      case 'improving':
+        return <svg className="w-3 h-3 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>;
+      case 'declining':
+        return <svg className="w-3 h-3 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" /></svg>;
+      default:
+        return <svg className="w-3 h-3 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14" /></svg>;
+    }
+  };
+  
+  const getRiskColor = (risk: string | null) => {
+    if (!risk) return 'bg-emerald-50 text-emerald-600 border-emerald-100';
+    // Critical Risks
+    if (risk.includes('High') || risk.includes('Risk') || risk.includes('Siloed') || risk.includes('Blocked')) {
+        return 'bg-red-50 text-red-600 border-red-100';
+    }
+    // Early Warnings (Friction, Withholding, Early Overload)
+    return 'bg-amber-50 text-amber-700 border-amber-100';
+  };
+
+  return (
+    <div className="bg-white rounded-xl border border-slate-200 shadow-sm h-full flex flex-col">
+      <div className="p-5 border-b border-slate-100 flex justify-between items-center">
+         <div>
+            <h3 className="font-bold text-slate-800">Team Vital Signs</h3>
+            <p className="text-xs text-slate-400">Individual breakdown & support needs</p>
+         </div>
+         <div className="text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded">
+            8 Active Members
+         </div>
+      </div>
+      
+      <div className="overflow-y-auto p-2 flex-grow">
+         <table className="w-full text-left border-collapse">
+            <thead className="bg-slate-50 text-[10px] uppercase text-slate-400 font-bold sticky top-0">
+                <tr>
+                    <th className="px-4 py-2 rounded-l-lg">Member</th>
+                    <th className="px-2 py-2">Bandwidth</th>
+                    <th className="px-2 py-2">Trust</th>
+                    <th className="px-2 py-2">Process</th>
+                    <th className="px-2 py-2 text-right rounded-r-lg">Status</th>
+                </tr>
+            </thead>
+            <tbody className="text-sm">
+                {sortedMembers.map(member => (
+                    <tr key={member.id} className="border-b border-slate-50 hover:bg-indigo-50/30 transition-colors group">
+                        <td className="px-4 py-3">
+                            <div className="flex items-center gap-3">
+                                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-sm ${
+                                    member.primaryRisk ? (getRiskColor(member.primaryRisk).includes('red') ? 'bg-slate-400' : 'bg-amber-300') : 'bg-indigo-400'
+                                }`}>
+                                    {member.initials}
+                                </div>
+                                <div>
+                                    <div className="font-bold text-slate-700">{member.name}</div>
+                                    <div className="text-[10px] text-slate-400">{member.role}</div>
+                                </div>
+                            </div>
+                        </td>
+                        
+                        {/* Bandwidth Bar */}
+                        <td className="px-2 py-3 w-1/5">
+                            <div className="flex items-center gap-2">
+                                <div className="w-full bg-slate-100 rounded-full h-1.5">
+                                    <div 
+                                        className={`h-1.5 rounded-full ${getBarColor(member.metrics.bandwidth)}`} 
+                                        style={{ width: `${member.metrics.bandwidth}%` }}
+                                    ></div>
+                                </div>
+                            </div>
+                        </td>
+
+                        {/* Trust Bar */}
+                        <td className="px-2 py-3 w-1/5">
+                            <div className="flex items-center gap-2">
+                                <div className="w-full bg-slate-100 rounded-full h-1.5">
+                                    <div 
+                                        className={`h-1.5 rounded-full ${getBarColor(member.metrics.trust)}`} 
+                                        style={{ width: `${member.metrics.trust}%` }}
+                                    ></div>
+                                </div>
+                            </div>
+                        </td>
+
+                        {/* Process Bar */}
+                        <td className="px-2 py-3 w-1/5">
+                            <div className="flex items-center gap-2">
+                                <div className="w-full bg-slate-100 rounded-full h-1.5">
+                                    <div 
+                                        className={`h-1.5 rounded-full ${getBarColor(member.metrics.process)}`} 
+                                        style={{ width: `${member.metrics.process}%` }}
+                                    ></div>
+                                </div>
+                            </div>
+                        </td>
+
+                        {/* Status Pill & Trend */}
+                        <td className="px-2 py-3 text-right">
+                            <div className="flex items-center justify-end gap-2">
+                                <div title={`Trend: ${member.trend}`} className="flex items-center justify-center w-6 h-6 rounded-full">
+                                   {getTrendIcon(member.trend)}
+                                </div>
+                                
+                                {member.primaryRisk ? (
+                                    <span className={`inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold border whitespace-nowrap w-[110px] justify-center ${getRiskColor(member.primaryRisk)}`}>
+                                        {member.primaryRisk}
+                                    </span>
+                                ) : (
+                                    <span className="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-100 w-[110px] justify-center">
+                                        Stable
+                                    </span>
+                                )}
+                            </div>
+                        </td>
+                    </tr>
+                ))}
+            </tbody>
+         </table>
+      </div>
+    </div>
+  );
+};
