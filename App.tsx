@@ -47,7 +47,7 @@ const App: React.FC = () => {
       <header className="bg-white border-b border-slate-200 sticky top-0 z-30 px-6 h-16 flex items-center justify-between shadow-sm">
           <div className="flex items-center gap-3">
             <img src="/stubb-logo.png" className="h-9 w-9 rounded-full" alt="Stubb" />
-            <span className="font-bold text-lg text-slate-900 tracking-tight">Sensor</span>
+            <span style={{ fontFamily: "'Orbitron', sans-serif", fontSize: '1.75rem', lineHeight: '2.25rem', color: '#049DD9' }} className="font-bold tracking-tight">Sensor</span>
           </div>
           <div className="flex items-center gap-4">
              <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 rounded-full border border-slate-200">
