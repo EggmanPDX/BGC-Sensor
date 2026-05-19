@@ -82,8 +82,9 @@ const App: React.FC = () => {
                     <TeamPulse members={metrics.members} />
                 </div>
 
-                {/* Right Column: capped so it doesn't set row height; scrolls internally */}
-                <div className="lg:col-span-4 flex flex-col max-h-[620px] overflow-hidden">
+                {/* Right Column: absolute inner so content doesn't set row height */}
+                <div className="lg:col-span-4 relative h-full">
+                  <div className="absolute inset-0 flex flex-col">
                     <div className="bg-brand-navy text-white p-5 rounded-t-xl flex justify-between items-center shadow-lg shrink-0">
                         <div>
                             <h3 className="font-bold text-lg">Sensor Feed</h3>
@@ -109,6 +110,7 @@ const App: React.FC = () => {
                             <p className="text-xs text-slate-400 uppercase tracking-widest">End of Stream</p>
                         </div>
                     </div>
+                  </div>
                 </div>
             </div>
         )}
