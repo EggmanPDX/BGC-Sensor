@@ -11,8 +11,8 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
   const sortedMembers = [...members].sort((a, b) => a.metrics.morale - b.metrics.morale);
 
   const getBarColor = (score: number) => {
-    if (score < 50) return 'bg-red-500';
-    if (score < 70) return 'bg-amber-400';
+    if (score < 50) return 'bg-brand-orange';
+    if (score < 70) return 'bg-brand-gold';
     return 'bg-emerald-500';
   };
 
@@ -21,7 +21,7 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
       case 'improving':
         return <svg className="w-3 h-3 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>;
       case 'declining':
-        return <svg className="w-3 h-3 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" /></svg>;
+        return <svg className="w-3 h-3 text-brand-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" /></svg>;
       default:
         return <svg className="w-3 h-3 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14" /></svg>;
     }
@@ -31,10 +31,10 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
     if (!risk) return 'bg-emerald-50 text-emerald-600 border-emerald-100';
     // Critical Risks
     if (risk.includes('High') || risk.includes('Risk') || risk.includes('Siloed') || risk.includes('Blocked')) {
-        return 'bg-red-50 text-red-600 border-red-100';
+        return 'bg-brand-orange/10 text-brand-orange border-brand-orange/30';
     }
     // Early Warnings (Friction, Withholding, Early Overload)
-    return 'bg-amber-50 text-amber-700 border-amber-100';
+    return 'bg-brand-gold/10 text-brand-gold border-brand-gold/30';
   };
 
   return (
@@ -62,11 +62,11 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
             </thead>
             <tbody className="text-sm">
                 {sortedMembers.map(member => (
-                    <tr key={member.id} className="border-b border-slate-50 hover:bg-indigo-50/30 transition-colors group">
+                    <tr key={member.id} className="border-b border-slate-50 hover:bg-brand-blue/10 transition-colors group">
                         <td className="px-4 py-3">
                             <div className="flex items-center gap-3">
                                 <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-sm ${
-                                    member.primaryRisk ? (getRiskColor(member.primaryRisk).includes('red') ? 'bg-slate-400' : 'bg-amber-300') : 'bg-indigo-400'
+                                    member.primaryRisk ? (getRiskColor(member.primaryRisk).includes('orange') ? 'bg-brand-orange' : 'bg-brand-gold') : 'bg-brand-blue'
                                 }`}>
                                     {member.initials}
                                 </div>

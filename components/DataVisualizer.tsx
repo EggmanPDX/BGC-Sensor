@@ -22,7 +22,7 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
             <p className="text-lg font-bold text-slate-800">{metrics.dominantPattern}</p>
         </div>
         <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase ${
-            metrics.radarData.some(m => m.A < 50) ? 'bg-red-100 text-red-600' : 'bg-emerald-100 text-emerald-600'
+            metrics.radarData.some(m => m.A < 50) ? 'bg-brand-orange/10 text-brand-orange' : 'bg-emerald-100 text-emerald-600'
         }`}>
             {metrics.radarData.some(m => m.A < 50) ? 'Risk Detected' : 'Stable'}
         </span>
@@ -38,9 +38,9 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
             <Radar
               name="Current"
               dataKey="A"
-              stroke="#6366f1"
+              stroke="#03588C"
               strokeWidth={2}
-              fill="#6366f1"
+              fill="#03588C"
               fillOpacity={0.2}
             />
             <Radar
@@ -70,12 +70,12 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
                 className="flex justify-between items-center border-b border-slate-50 pb-1 group hover:bg-slate-50 transition-colors rounded px-1 cursor-pointer text-left"
             >
                 <div className="flex items-center gap-1">
-                    <span className="text-xs text-slate-500 group-hover:text-indigo-600 font-medium transition-colors">{metric.subject}</span>
+                    <span className="text-xs text-slate-500 group-hover:text-brand-navy font-medium transition-colors">{metric.subject}</span>
                     <svg className="w-3 h-3 text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div className="text-right">
                     <span className={`text-xs font-bold block ${
-                        metric.A < 50 ? 'text-red-500' : metric.A < 75 ? 'text-amber-500' : 'text-emerald-600'
+                        metric.A < 50 ? 'text-brand-orange' : metric.A < 75 ? 'text-brand-gold' : 'text-emerald-600'
                     }`}>
                         {metric.A}
                     </span>
@@ -99,17 +99,17 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
                     <Tooltip 
                         contentStyle={{ borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '11px' }}
                     />
-                    <Line type="monotone" dataKey="Bandwidth" stroke="#ef4444" strokeWidth={2} dot={false} activeDot={{r: 4}} />
-                    <Line type="monotone" dataKey="Trust" stroke="#f59e0b" strokeWidth={2} dot={false} activeDot={{r: 4}} />
-                    <Line type="monotone" dataKey="Process" stroke="#3b82f6" strokeWidth={2} dot={false} activeDot={{r: 4}} />
+                    <Line type="monotone" dataKey="Bandwidth" stroke="#F26835" strokeWidth={2} dot={false} activeDot={{r: 4}} />
+                    <Line type="monotone" dataKey="Trust" stroke="#D99923" strokeWidth={2} dot={false} activeDot={{r: 4}} />
+                    <Line type="monotone" dataKey="Process" stroke="#049DD9" strokeWidth={2} dot={false} activeDot={{r: 4}} />
                     <Line type="monotone" dataKey="Morale" stroke="#10b981" strokeWidth={2} dot={false} activeDot={{r: 4}} />
                 </LineChart>
             </ResponsiveContainer>
         </div>
         <div className="flex justify-between mt-2 px-2">
-             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-red-500"></div><span className="text-[9px] text-slate-500">Bandwidth</span></div>
-             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-amber-500"></div><span className="text-[9px] text-slate-500">Trust</span></div>
-             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-blue-500"></div><span className="text-[9px] text-slate-500">Process</span></div>
+             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-brand-orange"></div><span className="text-[9px] text-slate-500">Bandwidth</span></div>
+             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-brand-gold"></div><span className="text-[9px] text-slate-500">Trust</span></div>
+             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-brand-blue"></div><span className="text-[9px] text-slate-500">Process</span></div>
              <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-emerald-500"></div><span className="text-[9px] text-slate-500">Morale</span></div>
         </div>
       </div>

@@ -49,9 +49,7 @@ const App: React.FC = () => {
       {/* Navbar */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-30 px-6 h-16 flex items-center justify-between shadow-sm">
           <div className="flex items-center gap-3">
-            <div className="bg-indigo-600 text-white p-1.5 rounded-lg">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-            </div>
+            <img src="/stubb-logo.png" className="h-9 w-9 rounded-full" alt="Stubb" />
             <span className="font-bold text-lg text-slate-900 tracking-tight">Sensor</span>
           </div>
           <div className="flex items-center gap-4">
@@ -69,7 +67,7 @@ const App: React.FC = () => {
         
         {initializing && (
             <div className="h-[80vh] flex flex-col items-center justify-center">
-                <div className="w-12 h-12 border-4 border-indigo-100 border-t-indigo-600 rounded-full animate-spin mb-4"></div>
+                <div className="w-12 h-12 border-4 border-brand-blue/20 border-t-brand-navy rounded-full animate-spin mb-4"></div>
                 <p className="text-slate-400 text-sm animate-pulse">Calibrating Team Sensors...</p>
             </div>
         )}
@@ -77,51 +75,48 @@ const App: React.FC = () => {
         {!initializing && metrics && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full">
                 
-                {/* Left Column: Signal & Themes (3 cols) */}
-                <div className="lg:col-span-3 space-y-6 flex flex-col">
-                    <div className="flex-none">
-                        <DataVisualizer metrics={metrics} />
-                    </div>
-                    
-                    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex-grow flex flex-col">
-                         <div className="flex justify-between items-center mb-4">
+                {/* Left Column: Signal (3 cols) */}
+                <div className="lg:col-span-3 flex flex-col">
+                    <DataVisualizer metrics={metrics} />
+                </div>
+
+                {/* Center Column: Themes + Team Pulse (5 cols) */}
+                <div className="lg:col-span-5 flex flex-col gap-6 h-full">
+                    {/* Themes panel */}
+                    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex-none">
+                        <div className="flex justify-between items-center mb-3">
                             <h3 className="font-bold text-slate-800">Themes</h3>
                             <span className="text-xs text-slate-400">Last 7 Days</span>
                         </div>
-                        <div className="space-y-3 overflow-y-auto max-h-[400px]">
+                        <div className="flex flex-wrap gap-2">
                             {themes.map((theme) => (
-                                <div key={theme.id} className="p-3 rounded-lg border border-slate-100 bg-slate-50 text-sm">
-                                    <div className="flex justify-between items-start mb-1">
-                                        <span className="font-bold text-slate-700 truncate max-w-[150px]">{theme.topic}</span>
-                                        <span className={`text-[9px] px-1.5 py-0.5 rounded uppercase ${
-                                             theme.sentiment === 'Negative' || theme.sentiment === 'Friction' ? 'bg-red-100 text-red-600' : 
-                                             theme.sentiment === 'Positive' ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-200 text-slate-600'
-                                        }`}>{theme.sentiment}</span>
-                                    </div>
-                                    <div className="flex flex-wrap gap-1 mt-2">
-                                        {theme.keywords.slice(0, 3).map((k, i) => (
-                                            <span key={i} className="text-[9px] text-slate-500 bg-white border border-slate-200 px-1.5 py-0.5 rounded">#{k}</span>
-                                        ))}
-                                    </div>
-                                </div>
+                                <span key={theme.id} className={`text-xs px-2.5 py-1 rounded-full font-medium border ${
+                                    theme.sentiment === 'Negative' || theme.sentiment === 'Friction'
+                                        ? 'bg-brand-orange/10 text-brand-orange border-brand-orange/30'
+                                        : theme.sentiment === 'Positive'
+                                        ? 'bg-emerald-50 text-emerald-600 border-emerald-100'
+                                        : 'bg-slate-100 text-slate-600 border-slate-200'
+                                }`}>
+                                    #{theme.topic} <span className="opacity-60 ml-1">{theme.volume}</span>
+                                </span>
                             ))}
                         </div>
                     </div>
-                </div>
 
-                {/* Center Column: Team Pulse (Member Breakdown) (5 cols) */}
-                <div className="lg:col-span-5 h-full">
-                    <TeamPulse members={metrics.members} />
+                    {/* TeamPulse — grows to fill, scrolls internally */}
+                    <div className="flex-grow min-h-0">
+                        <TeamPulse members={metrics.members} />
+                    </div>
                 </div>
 
                 {/* Right Column: Interventions (4 cols) */}
                 <div className="lg:col-span-4 flex flex-col h-full">
-                    <div className="bg-indigo-900 text-white p-5 rounded-t-xl flex justify-between items-center shadow-lg">
+                    <div className="bg-brand-navy text-white p-5 rounded-t-xl flex justify-between items-center shadow-lg">
                         <div>
                             <h3 className="font-bold text-lg">Sensor Feed</h3>
-                            <p className="text-xs text-indigo-300 uppercase tracking-wider">AI Interventions</p>
+                            <p className="text-xs text-brand-blue uppercase tracking-wider">AI Interventions</p>
                         </div>
-                        <div className="w-8 h-8 rounded-full bg-indigo-800 flex items-center justify-center text-xs font-bold">
+                        <div className="w-8 h-8 rounded-full bg-brand-navy/60 border border-brand-blue/30 flex items-center justify-center text-xs font-bold">
                             {alerts.length}
                         </div>
                     </div>
