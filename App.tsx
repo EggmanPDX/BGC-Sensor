@@ -70,20 +70,21 @@ const App: React.FC = () => {
         )}
 
         {!initializing && metrics && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="h-[calc(100vh-112px)]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full">
 
                 {/* Left Column: Signal (3 cols) */}
-                <div className="lg:col-span-3">
+                <div className="lg:col-span-3 h-full">
                     <DataVisualizer metrics={metrics} />
                 </div>
 
                 {/* Center Column: Team Pulse (5 cols) */}
-                <div className="lg:col-span-5">
+                <div className="lg:col-span-5 h-full">
                     <TeamPulse members={metrics.members} />
                 </div>
 
-                {/* Right Column: Interventions (4 cols) — stretches to match tallest sibling */}
-                <div className="lg:col-span-4 flex flex-col self-stretch">
+                {/* Right Column: Interventions (4 cols) */}
+                <div className="lg:col-span-4 flex flex-col h-full">
                     <div className="bg-brand-navy text-white p-5 rounded-t-xl flex justify-between items-center shadow-lg shrink-0">
                         <div>
                             <h3 className="font-bold text-lg">Sensor Feed</h3>
@@ -110,6 +111,7 @@ const App: React.FC = () => {
                         </div>
                     </div>
                 </div>
+            </div>
             </div>
         )}
       </main>
