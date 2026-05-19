@@ -70,20 +70,20 @@ const App: React.FC = () => {
         )}
 
         {!initializing && metrics && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full">
-                
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
                 {/* Left Column: Signal (3 cols) */}
-                <div className="lg:col-span-3 flex flex-col">
+                <div className="lg:col-span-3">
                     <DataVisualizer metrics={metrics} />
                 </div>
 
                 {/* Center Column: Team Pulse (5 cols) */}
-                <div className="lg:col-span-5 h-full">
+                <div className="lg:col-span-5">
                     <TeamPulse members={metrics.members} />
                 </div>
 
                 {/* Right Column: Interventions (4 cols) */}
-                <div className="lg:col-span-4 flex flex-col h-full">
+                <div className="lg:col-span-4 flex flex-col">
                     <div className="bg-brand-navy text-white p-5 rounded-t-xl flex justify-between items-center shadow-lg">
                         <div>
                             <h3 className="font-bold text-lg">Sensor Feed</h3>
@@ -93,8 +93,8 @@ const App: React.FC = () => {
                             {alerts.length}
                         </div>
                     </div>
-                    
-                    <div className="bg-slate-100 flex-1 min-h-0 p-4 rounded-b-xl border border-t-0 border-slate-200 overflow-y-auto">
+
+                    <div className="bg-slate-100 p-4 rounded-b-xl border border-t-0 border-slate-200 overflow-y-auto max-h-[640px]">
                         {alerts.length === 0 ? (
                              <div className="text-center py-10 opacity-50">
                                 <p className="text-sm text-slate-500">No critical anomalies detected.</p>
