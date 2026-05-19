@@ -2,9 +2,8 @@ import {
   teamMembers as dummyMembers,
   sensorAlerts as dummyAlerts,
   teamMetrics,
-  sentimentThemes,
 } from '../data/sensorDummyData';
-import { AnalysisMetrics, PatternType, SensorAlert, TeamMember, Theme, TrendData } from '../types';
+import { AnalysisMetrics, PatternType, SensorAlert, TeamMember, TrendData } from '../types';
 
 const adaptMember = (m: typeof dummyMembers[number]): TeamMember => {
   const signalMap = new Map<string, number>();
@@ -48,24 +47,6 @@ const adaptMember = (m: typeof dummyMembers[number]): TeamMember => {
   };
 };
 
-const adaptThemes = (): Theme[] =>
-  sentimentThemes.map((t, i) => {
-    const words = t.theme.split(/[\s/]+/).filter(w => w.length > 2);
-    const volume: Theme['volume'] = t.frequency >= 30 ? 'High' : t.frequency >= 15 ? 'Medium' : 'Low';
-    const sentiment: Theme['sentiment'] =
-      t.sentiment === 'positive' ? 'Positive'
-      : t.sentiment === 'neutral' ? 'Neutral'
-      : t.theme.includes('blocked') || t.theme.includes('scope') ? 'Friction'
-      : 'Negative';
-
-    return {
-      id: `theme-${i + 1}`,
-      topic: t.theme.replace(/\b\w/g, c => c.toUpperCase()),
-      volume,
-      sentiment,
-      keywords: words.slice(0, 3),
-    };
-  });
 
 const alertMeta: Array<{
   severity: SensorAlert['severity'];
@@ -123,7 +104,7 @@ export const adaptAlerts = (): SensorAlert[] =>
     };
   });
 
-export const buildAnalysisMetrics = (): { metrics: AnalysisMetrics; themes: Theme[] } => {
+export const buildAnalysisMetrics = (): { metrics: AnalysisMetrics } => {
   const members = dummyMembers.map(adaptMember);
 
   const trends: TrendData[] = teamMetrics.map(tm => ({
@@ -164,7 +145,7 @@ export const buildAnalysisMetrics = (): { metrics: AnalysisMetrics; themes: Them
     : dmToPublicRatio > 4 ? PatternType.RADIO_SILENCE
     : PatternType.HEALTHY_FLOW;
 
-  const totalMessages = sentimentThemes.reduce((sum, t) => sum + t.frequency, 0);
+  const totalMessages = teamMetrics.reduce((sum, t) => sum + t.engagementScore, 0);
 
   const metrics: AnalysisMetrics = {
     totalMessages,
@@ -178,5 +159,5 @@ export const buildAnalysisMetrics = (): { metrics: AnalysisMetrics; themes: Them
     members,
   };
 
-  return { metrics, themes: adaptThemes() };
+  return { metrics };
 };

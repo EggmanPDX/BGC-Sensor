@@ -200,6 +200,6 @@ export const analyzeLogs = (logs: MessageLog[]): AnalysisMetrics => {
 };
 
 // Generates dashboard data from the dummy data layer
-export const generateDashboardData = (): { metrics: AnalysisMetrics; themes: Theme[] } => {
+export const generateDashboardData = (): { metrics: AnalysisMetrics } => {
   return buildAnalysisMetrics();
 };

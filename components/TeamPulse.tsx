@@ -65,7 +65,7 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
                     <tr key={member.id} className="border-b border-slate-50 hover:bg-brand-blue/10 transition-colors group">
                         <td className="px-4 py-3">
                             <div className="flex items-center gap-3">
-                                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-sm ${
+                                <div className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-xs font-bold text-white shadow-sm ${
                                     member.primaryRisk ? (getRiskColor(member.primaryRisk).includes('orange') ? 'bg-brand-orange' : 'bg-brand-gold') : 'bg-brand-blue'
                                 }`}>
                                     {member.initials}

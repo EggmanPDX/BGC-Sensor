@@ -2,14 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import { generateDashboardData } from './services/analysisEngine';
 import { generateSensorAlerts } from './services/geminiService';
-import { AnalysisMetrics, SensorAlert, Theme } from './types';
+import { AnalysisMetrics, SensorAlert } from './types';
 import { DataVisualizer } from './components/DataVisualizer';
 import { AlertCard } from './components/SentinelReportCard';
 import { TeamPulse } from './components/TeamPulse';
 
 const App: React.FC = () => {
   const [metrics, setMetrics] = useState<AnalysisMetrics | null>(null);
-  const [themes, setThemes] = useState<Theme[]>([]);
   const [alerts, setAlerts] = useState<SensorAlert[]>([]);
   const [initializing, setInitializing] = useState(true);
 
@@ -18,13 +17,11 @@ const App: React.FC = () => {
     const runSensorCycle = async () => {
       try {
         // 1. Load/Simulate Real-time Data Stream
-        const { metrics: computedMetrics, themes: detectedThemes } = generateDashboardData();
-        
+        const { metrics: computedMetrics } = generateDashboardData();
         setMetrics(computedMetrics);
-        setThemes(detectedThemes);
 
         // 2. Generate AI Insights based on new signal
-        const generatedAlerts = await generateSensorAlerts(computedMetrics, detectedThemes);
+        const generatedAlerts = await generateSensorAlerts(computedMetrics);
         setAlerts(generatedAlerts);
       } catch (e) {
         console.error("Sensor cycle failed:", e);
@@ -80,33 +77,9 @@ const App: React.FC = () => {
                     <DataVisualizer metrics={metrics} />
                 </div>
 
-                {/* Center Column: Themes + Team Pulse (5 cols) */}
-                <div className="lg:col-span-5 flex flex-col gap-6 h-full">
-                    {/* Themes panel */}
-                    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex-none">
-                        <div className="flex justify-between items-center mb-3">
-                            <h3 className="font-bold text-slate-800">Themes</h3>
-                            <span className="text-xs text-slate-400">Last 7 Days</span>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                            {themes.map((theme) => (
-                                <span key={theme.id} className={`text-xs px-2.5 py-1 rounded-full font-medium border ${
-                                    theme.sentiment === 'Negative' || theme.sentiment === 'Friction'
-                                        ? 'bg-brand-orange/10 text-brand-orange border-brand-orange/30'
-                                        : theme.sentiment === 'Positive'
-                                        ? 'bg-emerald-50 text-emerald-600 border-emerald-100'
-                                        : 'bg-slate-100 text-slate-600 border-slate-200'
-                                }`}>
-                                    #{theme.topic} <span className="opacity-60 ml-1">{theme.volume}</span>
-                                </span>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* TeamPulse — grows to fill, scrolls internally */}
-                    <div className="flex-grow min-h-0">
-                        <TeamPulse members={metrics.members} />
-                    </div>
+                {/* Center Column: Team Pulse (5 cols) */}
+                <div className="lg:col-span-5 h-full">
+                    <TeamPulse members={metrics.members} />
                 </div>
 
                 {/* Right Column: Interventions (4 cols) */}

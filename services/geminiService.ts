@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { AnalysisMetrics, SensorAlert, Theme, PatternType } from '../types';
+import { AnalysisMetrics, SensorAlert, PatternType } from '../types';
 import { adaptAlerts } from './dummyDataAdapter';
 
 const client = new Anthropic({
@@ -68,8 +68,7 @@ const SYSTEM_INSTRUCTION = `
 const MOCK_ALERTS: SensorAlert[] = adaptAlerts();
 
 export const generateSensorAlerts = async (
-  metrics: AnalysisMetrics,
-  themes: Theme[]
+  metrics: AnalysisMetrics
 ): Promise<SensorAlert[]> => {
 
   const memberRisks = metrics.members
@@ -92,9 +91,6 @@ export const generateSensorAlerts = async (
     - Trust: ${metrics.radarData.find(r => r.subject === 'Trust')?.A} / 100
     - Process: ${metrics.radarData.find(r => r.subject === 'Process')?.A} / 100
     - Dominant Pattern: ${metrics.dominantPattern}
-
-    [ACTIVE THEMES]
-    ${themes.map(t => `- ${t.topic} (Sentiment: ${t.sentiment})`).join('\n')}
 
     [MEMBER RISK SCAN - PRIVATE]
     ${memberRisks.length > 0 ? memberRisks : "No specific individual outliers detected."}
