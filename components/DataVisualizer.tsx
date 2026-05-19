@@ -14,7 +14,7 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
   const [selectedMetric, setSelectedMetric] = useState<string | null>(null);
 
   return (
-    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col relative">
+    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm h-full flex flex-col relative">
       {/* Header */}
       <div className="mb-2 flex justify-between items-start">
         <div>
