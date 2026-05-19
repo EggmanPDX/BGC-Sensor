@@ -76,7 +76,7 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
             <button 
                 key={metric.subject} 
                 onClick={() => setSelectedMetric(metric.subject)}
-                className="flex justify-between items-center border-b border-slate-50 pb-1 group hover:bg-slate-50 transition-colors rounded px-1 cursor-pointer text-left"
+                className="flex justify-between items-center border-b border-slate-50 pb-1 group hover:bg-slate-50 transition-colors rounded px-2 py-1 cursor-pointer text-left"
             >
                 <div className="flex items-center gap-1">
                     <span className="text-xs text-slate-500 group-hover:text-brand-navy font-medium transition-colors">{metric.subject}</span>

@@ -8,7 +8,7 @@ export interface MessageLog {
 }
 
 export enum PatternType {
-  MIDNIGHT_OIL = 'Midnight Oil',
+  MIDNIGHT_OIL = 'After-Hours Overwork',
   RADIO_SILENCE = 'Radio Silence',
   HELP_DESK = 'Help Desk',
   HEALTHY_FLOW = 'Healthy Flow',

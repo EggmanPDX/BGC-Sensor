@@ -18,12 +18,12 @@ export const AlertCard: React.FC<AlertCardProps> = ({ alert }) => {
       <div className="flex justify-between items-start mb-3">
         <div className="flex items-center gap-2">
             {isCritical ? (
-                <div className="w-6 h-6 rounded-full bg-brand-orange/10 flex items-center justify-center">
+                <div className="w-6 h-6 rounded-full shrink-0 bg-brand-orange/10 flex items-center justify-center">
                     <div className="w-2 h-2 bg-brand-orange rounded-full animate-pulse"></div>
                 </div>
             ) : (
-                <div className="w-6 h-6 rounded-full bg-brand-gold/10 flex items-center justify-center">
-                    <div className="w-2 h-2 bg-brand-gold rounded-full"></div>
+                <div className="w-6 h-6 rounded-full shrink-0 bg-brand-gold/10 flex items-center justify-center">
+                    <div className="w-2 h-2 bg-brand-gold rounded-full animate-pulse"></div>
                 </div>
             )}
             <div>
@@ -54,7 +54,7 @@ export const AlertCard: React.FC<AlertCardProps> = ({ alert }) => {
             <p className="text-sm text-slate-800 font-medium font-sans">"{alert.recommendation.script}"</p>
         </div>
         
-        <div className="flex items-center gap-1.5 mt-2 text-xs text-brand-orange">
+        <div className="flex items-start gap-1.5 mt-2 text-xs text-brand-orange">
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
             <span className="uppercase font-bold">Avoid:</span> {alert.guardrails.doNotSay}
         </div>

@@ -124,11 +124,11 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
                                 </div>
                                 
                                 {member.primaryRisk ? (
-                                    <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-bold border whitespace-nowrap w-[110px] justify-center ${getRiskColor(member.primaryRisk)}`}>
+                                    <span className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold border whitespace-nowrap min-w-[110px] justify-center ${getRiskColor(member.primaryRisk)}`}>
                                         {member.primaryRisk}
                                     </span>
                                 ) : (
-                                    <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-100 w-[110px] justify-center">
+                                    <span className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-100 min-w-[110px] justify-center">
                                         Stable
                                     </span>
                                 )}

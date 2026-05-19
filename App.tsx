@@ -94,7 +94,7 @@ const App: React.FC = () => {
                         </div>
                     </div>
                     
-                    <div className="bg-slate-100 flex-grow p-4 rounded-b-xl border border-t-0 border-slate-200 overflow-y-auto max-h-[calc(100vh-200px)]">
+                    <div className="bg-slate-100 flex-1 min-h-0 p-4 rounded-b-xl border border-t-0 border-slate-200 overflow-y-auto">
                         {alerts.length === 0 ? (
                              <div className="text-center py-10 opacity-50">
                                 <p className="text-sm text-slate-500">No critical anomalies detected.</p>
