@@ -55,7 +55,7 @@ const App: React.FC = () => {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Live Monitoring</span>
+                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Live Monitoring</span>
              </div>
           </div>
       </header>
@@ -106,7 +106,7 @@ const App: React.FC = () => {
                         )}
                         
                         <div className="text-center mt-4">
-                            <p className="text-[10px] text-slate-400 uppercase tracking-widest">End of Stream</p>
+                            <p className="text-xs text-slate-400 uppercase tracking-widest">End of Stream</p>
                         </div>
                     </div>
                 </div>

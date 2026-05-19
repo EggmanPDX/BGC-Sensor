@@ -51,7 +51,7 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
       
       <div className="overflow-y-auto p-2 flex-grow">
          <table className="w-full text-left border-collapse">
-            <thead className="bg-slate-50 text-[10px] uppercase text-slate-400 font-bold sticky top-0">
+            <thead className="bg-slate-50 text-xs uppercase text-slate-400 font-bold sticky top-0">
                 <tr>
                     <th className="px-4 py-2 rounded-l-lg">Member</th>
                     <th className="px-2 py-2">Bandwidth</th>
@@ -72,7 +72,7 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
                                 </div>
                                 <div>
                                     <div className="font-bold text-slate-700">{member.name}</div>
-                                    <div className="text-[10px] text-slate-400">{member.role}</div>
+                                    <div className="text-xs text-slate-400">{member.role}</div>
                                 </div>
                             </div>
                         </td>
@@ -81,11 +81,12 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
                         <td className="px-2 py-3 w-1/5">
                             <div className="flex items-center gap-2">
                                 <div className="w-full bg-slate-100 rounded-full h-1.5">
-                                    <div 
-                                        className={`h-1.5 rounded-full ${getBarColor(member.metrics.bandwidth)}`} 
+                                    <div
+                                        className={`h-1.5 rounded-full ${getBarColor(member.metrics.bandwidth)}`}
                                         style={{ width: `${member.metrics.bandwidth}%` }}
                                     ></div>
                                 </div>
+                                <span className="text-xs font-medium text-slate-400 min-w-[22px] text-right">{member.metrics.bandwidth}</span>
                             </div>
                         </td>
 
@@ -93,11 +94,12 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
                         <td className="px-2 py-3 w-1/5">
                             <div className="flex items-center gap-2">
                                 <div className="w-full bg-slate-100 rounded-full h-1.5">
-                                    <div 
-                                        className={`h-1.5 rounded-full ${getBarColor(member.metrics.trust)}`} 
+                                    <div
+                                        className={`h-1.5 rounded-full ${getBarColor(member.metrics.trust)}`}
                                         style={{ width: `${member.metrics.trust}%` }}
                                     ></div>
                                 </div>
+                                <span className="text-xs font-medium text-slate-400 min-w-[22px] text-right">{member.metrics.trust}</span>
                             </div>
                         </td>
 
@@ -105,11 +107,12 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
                         <td className="px-2 py-3 w-1/5">
                             <div className="flex items-center gap-2">
                                 <div className="w-full bg-slate-100 rounded-full h-1.5">
-                                    <div 
-                                        className={`h-1.5 rounded-full ${getBarColor(member.metrics.process)}`} 
+                                    <div
+                                        className={`h-1.5 rounded-full ${getBarColor(member.metrics.process)}`}
                                         style={{ width: `${member.metrics.process}%` }}
                                     ></div>
                                 </div>
+                                <span className="text-xs font-medium text-slate-400 min-w-[22px] text-right">{member.metrics.process}</span>
                             </div>
                         </td>
 
@@ -121,11 +124,11 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
                                 </div>
                                 
                                 {member.primaryRisk ? (
-                                    <span className={`inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold border whitespace-nowrap w-[110px] justify-center ${getRiskColor(member.primaryRisk)}`}>
+                                    <span className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-bold border whitespace-nowrap w-[110px] justify-center ${getRiskColor(member.primaryRisk)}`}>
                                         {member.primaryRisk}
                                     </span>
                                 ) : (
-                                    <span className="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-100 w-[110px] justify-center">
+                                    <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-600 border border-emerald-100 w-[110px] justify-center">
                                         Stable
                                     </span>
                                 )}

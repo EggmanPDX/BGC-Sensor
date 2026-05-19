@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip,
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Legend
+  LineChart, Line, XAxis, YAxis, CartesianGrid
 } from 'recharts';
 import { AnalysisMetrics } from '../types';
 import { MetricReadout } from './MetricReadout';
@@ -19,7 +19,7 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
       <div className="mb-2 flex justify-between items-start">
         <div>
             <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Signal Strength</h3>
-            <p className="text-lg font-bold text-slate-800">{metrics.dominantPattern}</p>
+            <p className="text-xl font-bold text-brand-navy">{metrics.dominantPattern}</p>
         </div>
         <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase ${
             metrics.radarData.some(m => m.A < 50) ? 'bg-brand-orange/10 text-brand-orange' : 'bg-emerald-100 text-emerald-600'
@@ -29,11 +29,21 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
       </div>
 
       {/* Radar Chart */}
-      <div className="h-[220px] w-full relative -ml-4">
+      <div className="flex items-center gap-4 text-xs text-slate-500 mb-1">
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-0.5 bg-brand-navy rounded"></div>
+          <span>Current</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <div className="w-3 h-0.5 bg-slate-400 rounded" style={{ borderTop: '2px dashed #94a3b8', background: 'none', height: 0 }}></div>
+          <span>7-Day Avg</span>
+        </div>
+      </div>
+      <div className="h-[220px] w-full overflow-hidden">
         <ResponsiveContainer width="100%" height="100%">
-          <RadarChart cx="50%" cy="50%" outerRadius="70%" data={metrics.radarData}>
+          <RadarChart cx="50%" cy="50%" outerRadius="65%" data={metrics.radarData}>
             <PolarGrid stroke="#e2e8f0" />
-            <PolarAngleAxis dataKey="subject" tick={{ fill: '#64748b', fontSize: 10, fontWeight: 600 }} />
+            <PolarAngleAxis dataKey="subject" tick={{ fill: '#64748b', fontSize: 11, fontWeight: 600 }} />
             <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
             <Radar
               name="Current"
@@ -52,8 +62,7 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
               fill="#94a3b8"
               fillOpacity={0.1}
             />
-            <Legend iconSize={8} wrapperStyle={{ fontSize: '10px', paddingTop: '10px' }} />
-            <Tooltip 
+            <Tooltip
                 contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)', fontSize: '12px' }}
                 itemStyle={{ color: '#1e293b', fontWeight: 'bold' }}
             />
@@ -79,7 +88,7 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
                     }`}>
                         {metric.A}
                     </span>
-                    <span className="text-[9px] text-slate-400">Avg: {metric.B}</span>
+                    <span className="text-xs text-slate-400">Avg: {metric.B}</span>
                 </div>
             </button>
         ))}
@@ -90,7 +99,7 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
         <div className="flex justify-between items-center mb-3">
             <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">7-Day Trend</h4>
         </div>
-        <div className="w-full h-[140px] -ml-2">
+        <div className="w-full h-[140px] overflow-hidden">
             <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={metrics.trends}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9"/>
@@ -107,10 +116,10 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
             </ResponsiveContainer>
         </div>
         <div className="flex justify-between mt-2 px-2">
-             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-brand-orange"></div><span className="text-[9px] text-slate-500">Bandwidth</span></div>
-             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-brand-gold"></div><span className="text-[9px] text-slate-500">Trust</span></div>
-             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-brand-blue"></div><span className="text-[9px] text-slate-500">Process</span></div>
-             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-emerald-500"></div><span className="text-[9px] text-slate-500">Morale</span></div>
+             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-brand-orange"></div><span className="text-xs text-slate-500">Bandwidth</span></div>
+             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-brand-gold"></div><span className="text-xs text-slate-500">Trust</span></div>
+             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-brand-blue"></div><span className="text-xs text-slate-500">Process</span></div>
+             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-emerald-500"></div><span className="text-xs text-slate-500">Morale</span></div>
         </div>
       </div>
 
