@@ -38,7 +38,7 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
   };
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-sm h-full flex flex-col">
+    <div className="bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col">
       <div className="p-5 border-b border-slate-100 flex justify-between items-center">
          <div>
             <h3 className="text-lg font-bold text-slate-800">Team Vital Signs</h3>
@@ -49,7 +49,7 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
          </div>
       </div>
       
-      <div className="overflow-y-auto p-2 flex-1 min-h-0">
+      <div className="p-2">
          <table className="w-full text-left border-collapse">
             <thead className="bg-slate-50 text-xs uppercase text-slate-400 font-bold sticky top-0">
                 <tr>
