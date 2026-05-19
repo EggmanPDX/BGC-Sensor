@@ -18,8 +18,7 @@ export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
       {/* Header */}
       <div className="mb-2 flex justify-between items-start">
         <div>
-            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider">Signal Strength</h3>
-            <p className="text-xl font-bold text-brand-navy">{metrics.dominantPattern}</p>
+            <h3 className="text-lg font-bold text-slate-800">Signal Strength</h3>
         </div>
         <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase ${
             metrics.radarData.some(m => m.A < 50) ? 'bg-brand-orange/10 text-brand-orange' : 'bg-emerald-100 text-emerald-600'

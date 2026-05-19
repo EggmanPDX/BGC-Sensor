@@ -41,7 +41,7 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
     <div className="bg-white rounded-xl border border-slate-200 shadow-sm h-full flex flex-col">
       <div className="p-5 border-b border-slate-100 flex justify-between items-center">
          <div>
-            <h3 className="font-bold text-slate-800">Team Vital Signs</h3>
+            <h3 className="text-lg font-bold text-slate-800">Team Vital Signs</h3>
             <p className="text-xs text-slate-400">Individual breakdown & support needs</p>
          </div>
          <div className="text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded">
