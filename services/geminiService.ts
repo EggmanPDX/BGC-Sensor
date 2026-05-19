@@ -1,5 +1,6 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { AnalysisMetrics, SensorAlert, Theme, PatternType } from '../types';
+import { adaptAlerts } from './dummyDataAdapter';
 
 const client = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY,
@@ -63,51 +64,8 @@ const SYSTEM_INSTRUCTION = `
     Respond with ONLY the JSON array, no other text.
 `;
 
-// Fallback alerts to ensure the prototype works even if API quota is exceeded
-const MOCK_ALERTS: SensorAlert[] = [
-  {
-    id: 'mock-1',
-    severity: 'Warning',
-    pattern: PatternType.MIDNIGHT_OIL,
-    title: 'Early Overload Detected',
-    description: 'The team is exhibiting "Midnight Oil" signals with 30% of activity occurring after 6 PM. This indicates a Bandwidth deficit where personal time is being borrowed to meet deadlines.',
-    recommendation: {
-      strategy: 'The Practice of Subtraction',
-      script: 'I noticed timestamps running late this week. To create space, I am unilaterally cancelling the Friday afternoon sync and extending the deadline for [Project X] until Tuesday. Use the recovered time to disconnect, not to do more work.'
-    },
-    guardrails: {
-      doNotSay: 'Make sure you get some rest (shifts burden to them).'
-    }
-  },
-  {
-    id: 'mock-2',
-    severity: 'Critical',
-    pattern: PatternType.HELP_DESK,
-    title: 'Process Friction Spike',
-    description: 'Keywords "Access", "Permissions", and "Blocked" have appeared 14 times in the last 24 hours. The team is fighting the tools, not the problem.',
-    recommendation: {
-      strategy: 'The Practice of Friction Hunting',
-      script: 'I see that the new security permissions are slowing us down. I am taking the hit to bypass the standard approval process for this sprint so you can unblock. I will handle the paperwork later.'
-    },
-    guardrails: {
-      doNotSay: 'Let\'s just try to make it work for now.'
-    }
-  },
-  {
-    id: 'mock-3',
-    severity: 'Info',
-    pattern: PatternType.RADIO_SILENCE,
-    title: 'Signal Check: Public Silence',
-    description: 'Public channel volume has dropped while DM volume increased. This "Radio Silence" often happens when the team feels unsafe asking questions publicly.',
-    recommendation: {
-      strategy: 'The Practice of Vulnerability',
-      script: 'I realized looking at the logs that I gave unclear direction on the launch criteria yesterday. That was my miss, and I apologize for the confusion. Let me clarify...'
-    },
-    guardrails: {
-      doNotSay: 'Please post more updates in the public channel.'
-    }
-  }
-];
+// Fallback alerts derived from dummy data — used when the API is unavailable
+const MOCK_ALERTS: SensorAlert[] = adaptAlerts();
 
 export const generateSensorAlerts = async (
   metrics: AnalysisMetrics,

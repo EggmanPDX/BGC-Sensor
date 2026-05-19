@@ -1,4 +1,5 @@
 import { MessageLog, AnalysisMetrics, PatternType, Theme, TrendData, TeamMember } from '../types';
+import { buildAnalysisMetrics } from './dummyDataAdapter';
 
 /**
  * Analysis Engine for Sensor
@@ -198,57 +199,7 @@ export const analyzeLogs = (logs: MessageLog[]): AnalysisMetrics => {
   };
 };
 
-// Generates a week's worth of data
-export const generateDashboardData = (): { logs: MessageLog[], themes: Theme[] } => {
-  const logs: MessageLog[] = [];
-  const now = new Date();
-
-  // We will simulate specific patterns for specific users to make the dashboard actionable
-  // Sarah (u1): High Burnout (working late)
-  // Marcus (u2): High Radio Silence (mostly DMs)
-  // Emily (u3): High Friction (complaining about access)
-
-  for (let i = 0; i < 200; i++) {
-    // Pick a user based on weights to ensure coverage
-    const userIndex = Math.floor(Math.random() * MOCK_USERS.length);
-    const user = MOCK_USERS[userIndex];
-    
-    const msgDate = new Date(now);
-    msgDate.setDate(msgDate.getDate() - Math.floor(Math.random() * 7));
-    
-    let hour = 9 + Math.floor(Math.random() * 8); // Default 9-5
-    let type: 'public' | 'dm' = 'public';
-    let content = "Status update on the project.";
-
-    // --- APPLY BEHAVIOR PATTERNS ---
-    
-    // Sarah (u1): Burnout Pattern
-    if (user.id === 'u1' && Math.random() > 0.3) {
-        hour = 19 + Math.floor(Math.random() * 5); // Late night
-        content = "Just finishing this up now.";
-    }
-
-    // Marcus (u2): Silo Pattern
-    if (user.id === 'u2' && Math.random() > 0.2) {
-        type = 'dm';
-    }
-
-    // Emily (u3) & Tom (u6): Friction Pattern
-    if ((user.id === 'u3' || user.id === 'u6') && Math.random() > 0.6) {
-        const frictions = ['permissions', 'access denied', 'jira slow', 'login error', 'vpn broken'];
-        content = `I'm stuck with ${frictions[Math.floor(Math.random() * frictions.length)]}`;
-    }
-
-    msgDate.setHours(hour);
-
-    logs.push({
-      id: `msg-${i}`,
-      timestamp: msgDate.toISOString(),
-      channelType: type,
-      content: content,
-      senderId: user.id
-    });
-  }
-  
-  return { logs, themes: MOCK_THEMES };
+// Generates dashboard data from the dummy data layer
+export const generateDashboardData = (): { metrics: AnalysisMetrics; themes: Theme[] } => {
+  return buildAnalysisMetrics();
 };

@@ -45,7 +45,7 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
             <p className="text-xs text-slate-400">Individual breakdown & support needs</p>
          </div>
          <div className="text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded">
-            8 Active Members
+            {members.length} Active Members
          </div>
       </div>
       

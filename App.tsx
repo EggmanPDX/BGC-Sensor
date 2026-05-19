@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { generateDashboardData, analyzeLogs } from './services/analysisEngine';
+import { generateDashboardData } from './services/analysisEngine';
 import { generateSensorAlerts } from './services/geminiService';
 import { AnalysisMetrics, SensorAlert, Theme } from './types';
 import { DataVisualizer } from './components/DataVisualizer';
@@ -18,8 +18,7 @@ const App: React.FC = () => {
     const runSensorCycle = async () => {
       try {
         // 1. Load/Simulate Real-time Data Stream
-        const { logs, themes: detectedThemes } = generateDashboardData();
-        const computedMetrics = analyzeLogs(logs);
+        const { metrics: computedMetrics, themes: detectedThemes } = generateDashboardData();
         
         setMetrics(computedMetrics);
         setThemes(detectedThemes);
