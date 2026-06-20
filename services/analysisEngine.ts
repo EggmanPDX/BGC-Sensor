@@ -182,7 +182,8 @@ export const analyzeLogs = (logs: MessageLog[]): AnalysisMetrics => {
             morale: scores.morale
         },
         primaryRisk,
-        trend
+        trend,
+        source: 'simulated' as const,
     };
   });
 

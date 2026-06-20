@@ -1,10 +1,12 @@
 
 export interface MessageLog {
-  id: string;
+  id?: string;
   timestamp: string; // ISO string
   channelType: 'public' | 'dm';
   content: string;
-  senderId: string; 
+  senderId: string;
+  source: 'slack' | 'teams' | 'google' | 'simulated';
+  channelName?: string;
 }
 
 export enum PatternType {
@@ -51,6 +53,7 @@ export interface TeamMember {
   };
   primaryRisk: string | null; // e.g. "Burnout Risk", "Siloed", "Blocked"
   trend: 'stable' | 'declining' | 'improving';
+  source: 'slack' | 'teams' | 'google' | 'simulated';
 }
 
 export interface AnalysisMetrics {

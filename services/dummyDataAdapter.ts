@@ -44,6 +44,7 @@ const adaptMember = (m: typeof dummyMembers[number]): TeamMember => {
     metrics: { bandwidth, trust, process, morale },
     primaryRisk,
     trend,
+    source: 'simulated' as const,
   };
 };
 
