@@ -58,6 +58,18 @@ describe('TeamsConnector', () => {
     const summary = connector.getSummary()
     expect(summary.instructions.itNotes).toBeTruthy()
   })
+
+  it('has status: simulated', () => {
+    expect(connector.status).toBe('simulated')
+  })
+
+  it('getSummary returns platform, simulated status, and non-empty scopes', () => {
+    const summary = connector.getSummary()
+    expect(summary.platform).toBe('teams')
+    expect(summary.status).toBe('simulated')
+    expect(summary.instructions.requiredScopes.length).toBeGreaterThan(0)
+    expect(summary.instructions.envVarNames.length).toBeGreaterThan(0)
+  })
 })
 
 describe('GoogleConnector', () => {
@@ -77,5 +89,17 @@ describe('GoogleConnector', () => {
     const messages = await connector.fetchMessages()
     const ids = [...new Set(messages.map(m => m.senderId))]
     expect(ids.every(id => ['tm-006'].includes(id))).toBe(true)
+  })
+
+  it('has status: simulated', () => {
+    expect(connector.status).toBe('simulated')
+  })
+
+  it('getSummary returns platform, simulated status, and non-empty scopes', () => {
+    const summary = connector.getSummary()
+    expect(summary.platform).toBe('google')
+    expect(summary.status).toBe('simulated')
+    expect(summary.instructions.requiredScopes.length).toBeGreaterThan(0)
+    expect(summary.instructions.envVarNames.length).toBeGreaterThan(0)
   })
 })
