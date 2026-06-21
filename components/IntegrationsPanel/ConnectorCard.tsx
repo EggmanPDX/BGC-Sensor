@@ -1,18 +1,12 @@
 import React, { useState } from 'react'
 import type { ConnectorSummary } from '../../services/connectors/types'
+import { PLATFORM_BADGE, PLATFORM_COLOR } from '../../utils/platformBadges'
 
 const STATUS_STYLES: Record<string, string> = {
   simulated:    'bg-amber-900/40 text-amber-300 border border-amber-700',
   connected:    'bg-emerald-900/40 text-emerald-300 border border-emerald-700',
   disconnected: 'bg-slate-700 text-slate-400 border border-slate-600',
   error:        'bg-red-900/40 text-red-300 border border-red-700',
-}
-
-const PLATFORM_ICON: Record<string, string>  = { slack: '#', teams: 'T', google: 'G' }
-const PLATFORM_COLOR: Record<string, string> = {
-  slack:  'text-purple-400',
-  teams:  'text-blue-400',
-  google: 'text-green-400',
 }
 
 interface ConnectorCardProps {
@@ -28,7 +22,7 @@ export const ConnectorCard: React.FC<ConnectorCardProps> = ({ summary }) => {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className={`font-bold text-base ${PLATFORM_COLOR[summary.platform]}`}>
-            {PLATFORM_ICON[summary.platform]}
+            {PLATFORM_BADGE[summary.platform].label}
           </span>
           <span className="text-white font-medium text-sm">{summary.displayName}</span>
         </div>

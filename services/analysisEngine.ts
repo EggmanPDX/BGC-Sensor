@@ -203,10 +203,8 @@ export const analyzeLogs = (logs: MessageLog[]): AnalysisMetrics => {
 
 // Generates dashboard data from the dummy data layer
 export async function generateDashboardData(): Promise<{ metrics: AnalysisMetrics }> {
-  const [messages, base] = await Promise.all([
-    aggregator.fetchAll(),
-    Promise.resolve(buildAnalysisMetrics()),
-  ]);
+  const messages = await aggregator.fetchAll();
+  const base = buildAnalysisMetrics();
 
   const memberSources = messages.reduce<Record<string, MessageLog['source']>>(
     (acc, msg) => { acc[msg.senderId] = msg.source; return acc; },

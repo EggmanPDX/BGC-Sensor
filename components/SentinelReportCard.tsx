@@ -2,6 +2,9 @@
 import React from 'react';
 import { SensorAlert } from '../types';
 import { aggregator } from '../services/connectors/SourceAggregator';
+import { PLATFORM_BADGE } from '../utils/platformBadges';
+
+const CONNECTOR_SUMMARIES = aggregator.getConnectorSummaries();
 
 interface AlertCardProps {
   alert: SensorAlert;
@@ -64,23 +67,15 @@ export const AlertCard: React.FC<AlertCardProps> = ({ alert }) => {
         <div className="mt-3 pt-3 border-t border-white/5 flex items-center gap-2">
           <span className="text-slate-600 text-[10px] uppercase tracking-wide">Signal sources</span>
           <div className="flex gap-1">
-            {aggregator.getConnectorSummaries().map(s => {
-              const COLORS: Record<string, string> = {
-                slack:  'bg-purple-900/40 text-purple-300 border-purple-700',
-                teams:  'bg-blue-900/40 text-blue-300 border-blue-700',
-                google: 'bg-green-900/40 text-green-300 border-green-700',
-              }
-              const ICONS: Record<string, string> = { slack: '#', teams: 'T', google: 'G' }
-              return (
-                <span
-                  key={s.platform}
-                  title={s.displayName}
-                  className={`inline-flex items-center justify-center w-4 h-4 rounded text-[9px] font-bold border ${COLORS[s.platform]}`}
-                >
-                  {ICONS[s.platform]}
-                </span>
-              )
-            })}
+            {CONNECTOR_SUMMARIES.map(s => (
+              <span
+                key={s.platform}
+                title={s.displayName}
+                className={`inline-flex items-center justify-center w-4 h-4 rounded text-[9px] font-bold border ${PLATFORM_BADGE[s.platform].className}`}
+              >
+                {PLATFORM_BADGE[s.platform].label}
+              </span>
+            ))}
           </div>
         </div>
       </div>

@@ -34,8 +34,9 @@ export class TeamsConnector implements PlatformConnector {
     //      IT NOTE: Admin consent is a one-time step that must be performed by a
     //      Global Admin or Application Admin in the client's Azure AD tenant.
     //   4. Create a client secret under "Certificates & secrets"
-    //   5. Set VITE_TEAMS_TENANT_ID, VITE_TEAMS_CLIENT_ID, VITE_TEAMS_CLIENT_SECRET in .env.local
-    //      (For production, move auth to a server-side function — do not expose client secret in browser)
+    //   5. Set TEAMS_TENANT_ID, TEAMS_CLIENT_ID, TEAMS_CLIENT_SECRET in .env.local
+    //      These must NOT use the VITE_ prefix — client secrets must never be exposed in the browser bundle.
+    //      Auth token exchange must happen server-side (e.g. a Vercel Edge Function or API route).
     //
     // Pull model (polling):
     //   const tokenRes = await fetch(
@@ -79,7 +80,7 @@ export class TeamsConnector implements PlatformConnector {
           'https://graph.microsoft.com/v1.0/teams',
           'https://graph.microsoft.com/v1.0/teams/{teamId}/channels/{channelId}/messages',
         ],
-        envVarNames: ['VITE_TEAMS_TENANT_ID', 'VITE_TEAMS_CLIENT_ID', 'VITE_TEAMS_CLIENT_SECRET'],
+        envVarNames: ['TEAMS_TENANT_ID', 'TEAMS_CLIENT_ID', 'TEAMS_CLIENT_SECRET'],
         itNotes: "Requires Azure AD App Registration with admin consent from the client's IT team. This is a one-time step before any API access is possible.",
       },
     }
