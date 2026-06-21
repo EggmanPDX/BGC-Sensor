@@ -1,6 +1,13 @@
 import React from 'react';
 import { TeamMember } from '../types';
 
+const SOURCE_BADGE: Record<string, { label: string; className: string }> = {
+  slack:     { label: '#', className: 'bg-purple-900/40 text-purple-300 border-purple-700' },
+  teams:     { label: 'T', className: 'bg-blue-900/40 text-blue-300 border-blue-700' },
+  google:    { label: 'G', className: 'bg-green-900/40 text-green-300 border-green-700' },
+  simulated: { label: '~', className: 'bg-slate-700 text-slate-400 border-slate-600' },
+};
+
 interface TeamPulseProps {
   members: TeamMember[];
 }
@@ -71,7 +78,20 @@ export const TeamPulse: React.FC<TeamPulseProps> = ({ members }) => {
                                     {member.initials}
                                 </div>
                                 <div>
-                                    <div className="font-bold text-slate-700">{member.name}</div>
+                                    <div className="flex items-center gap-1.5">
+                                        <span className="font-bold text-slate-700">{member.name}</span>
+                                        {(() => {
+                                            const badge = SOURCE_BADGE[member.source ?? 'simulated']
+                                            return (
+                                                <span
+                                                    className={`inline-flex items-center justify-center w-4 h-4 rounded text-[9px] font-bold border ${badge.className}`}
+                                                    title={member.source ?? 'simulated'}
+                                                >
+                                                    {badge.label}
+                                                </span>
+                                            )
+                                        })()}
+                                    </div>
                                     <div className="text-xs text-slate-400">{member.role}</div>
                                 </div>
                             </div>
