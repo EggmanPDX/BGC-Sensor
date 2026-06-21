@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { SensorAlert } from '../types';
+import { aggregator } from '../services/connectors/SourceAggregator';
 
 interface AlertCardProps {
   alert: SensorAlert;
@@ -57,6 +58,30 @@ export const AlertCard: React.FC<AlertCardProps> = ({ alert }) => {
         <div className="flex items-start gap-1.5 mt-2 text-xs text-brand-orange">
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
             <span className="uppercase font-bold">Avoid:</span> {alert.guardrails.doNotSay}
+        </div>
+
+        {/* Signal source footer */}
+        <div className="mt-3 pt-3 border-t border-white/5 flex items-center gap-2">
+          <span className="text-slate-600 text-[10px] uppercase tracking-wide">Signal sources</span>
+          <div className="flex gap-1">
+            {aggregator.getConnectorSummaries().map(s => {
+              const COLORS: Record<string, string> = {
+                slack:  'bg-purple-900/40 text-purple-300 border-purple-700',
+                teams:  'bg-blue-900/40 text-blue-300 border-blue-700',
+                google: 'bg-green-900/40 text-green-300 border-green-700',
+              }
+              const ICONS: Record<string, string> = { slack: '#', teams: 'T', google: 'G' }
+              return (
+                <span
+                  key={s.platform}
+                  title={s.displayName}
+                  className={`inline-flex items-center justify-center w-4 h-4 rounded text-[9px] font-bold border ${COLORS[s.platform]}`}
+                >
+                  {ICONS[s.platform]}
+                </span>
+              )
+            })}
+          </div>
         </div>
       </div>
     </div>
