@@ -17,7 +17,7 @@ const App: React.FC = () => {
     const runSensorCycle = async () => {
       try {
         // 1. Load/Simulate Real-time Data Stream
-        const { metrics: computedMetrics } = generateDashboardData();
+        const { metrics: computedMetrics } = await generateDashboardData();
         setMetrics(computedMetrics);
 
         // 2. Generate AI Insights based on new signal

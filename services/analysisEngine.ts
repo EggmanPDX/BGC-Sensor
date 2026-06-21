@@ -1,5 +1,6 @@
 import { MessageLog, AnalysisMetrics, PatternType, Theme, TrendData, TeamMember } from '../types';
 import { buildAnalysisMetrics } from './dummyDataAdapter';
+import { aggregator } from './connectors/SourceAggregator';
 
 /**
  * Analysis Engine for Sensor
@@ -201,6 +202,24 @@ export const analyzeLogs = (logs: MessageLog[]): AnalysisMetrics => {
 };
 
 // Generates dashboard data from the dummy data layer
-export const generateDashboardData = (): { metrics: AnalysisMetrics } => {
-  return buildAnalysisMetrics();
-};
+export async function generateDashboardData(): Promise<{ metrics: AnalysisMetrics }> {
+  const [messages, base] = await Promise.all([
+    aggregator.fetchAll(),
+    Promise.resolve(buildAnalysisMetrics()),
+  ]);
+
+  const memberSources = messages.reduce<Record<string, MessageLog['source']>>(
+    (acc, msg) => { acc[msg.senderId] = msg.source; return acc; },
+    {}
+  );
+
+  return {
+    metrics: {
+      ...base.metrics,
+      members: base.metrics.members.map(member => ({
+        ...member,
+        source: memberSources[member.id] ?? 'simulated',
+      })),
+    },
+  };
+}
