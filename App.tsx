@@ -6,11 +6,13 @@ import { AnalysisMetrics, SensorAlert } from './types';
 import { DataVisualizer } from './components/DataVisualizer';
 import { AlertCard } from './components/SentinelReportCard';
 import { TeamPulse } from './components/TeamPulse';
+import { IntegrationsPanel } from './components/IntegrationsPanel';
 
 const App: React.FC = () => {
   const [metrics, setMetrics] = useState<AnalysisMetrics | null>(null);
   const [alerts, setAlerts] = useState<SensorAlert[]>([]);
   const [initializing, setInitializing] = useState(true);
+  const [isPanelOpen, setIsPanelOpen] = useState(false);
 
   // Simulate "Always On" monitoring
   useEffect(() => {
@@ -57,6 +59,17 @@ const App: React.FC = () => {
                 </span>
                 <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Live Monitoring</span>
              </div>
+             <button
+               onClick={() => setIsPanelOpen(true)}
+               className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 hover:text-slate-900 text-xs font-medium transition-colors"
+             >
+               <span className="flex gap-0.5 items-center">
+                 <span className="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                 <span className="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                 <span className="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+               </span>
+               Connections
+             </button>
           </div>
       </header>
 
@@ -115,6 +128,7 @@ const App: React.FC = () => {
             </div>
         )}
       </main>
+      {isPanelOpen && <IntegrationsPanel onClose={() => setIsPanelOpen(false)} />}
     </div>
   );
 };
