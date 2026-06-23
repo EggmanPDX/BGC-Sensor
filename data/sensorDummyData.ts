@@ -184,9 +184,9 @@ export const sensorAlerts: SensorAlert[] = [
     memberName: 'Jordan Reyes',
     triggeredBy: 'Overwork pattern detected',
     summary:
-      'Jordan has sent Slack messages after 10pm on 4 of the last 7 nights. This pattern correlates strongly with burnout precursors in Maslach (2001) and Sonnentag & Fritz (2015).',
+      'Jordan is working past 10pm four nights a week. That\'s not a personal habit — it\'s a workload problem that landed on this person. If the team\'s priorities weren\'t scoped right, or deadlines were set without capacity checks, this is the result. The signal is in the data; the cause is likely in how work got assigned.',
     intervention:
-      'Block 30 minutes this week for a one-on-one. Start with curiosity, not concern — ask what their current workload feels like, not "are you okay." Offer to reprioritize one active item together. Do not assign new work until this conversation happens.',
+      'Block 30 minutes this week for a 1:1. Don\'t open with "are you okay" — that makes it their problem to manage. Ask what\'s on their plate and what you can remove. Then actually remove something. Protect them from new asks until the pattern breaks.',
     source: 'Sonnentag & Fritz (2015) — Recovery from work stress: A meta-analysis',
     timestamp: '2026-05-18T08:30:00Z',
     read: false,
@@ -197,9 +197,9 @@ export const sensorAlerts: SensorAlert[] = [
     memberName: 'Marcus Webb',
     triggeredBy: 'Reduced team participation',
     summary:
-      'Marcus has gone 8 days without contributing to collaborative channels. Withdrawal from public discussion is one of the earliest behavioral indicators of psychological disengagement (Kahn, 1990).',
+      'Marcus has gone 8 days without contributing to collaborative channels. People don\'t go quiet for no reason. Withdrawal usually means one of three things: they feel unheard, their ideas have been dismissed before, or something about the environment feels unsafe to speak into. Before assuming this is a Marcus problem, ask what the team dynamic has been like.',
     intervention:
-      'Invite Marcus to lead the next sprint retro — low stakes, visible role. Do not point out the pattern. Give him a reason to re-engage, not a reason to feel watched.',
+      'Give Marcus a visible, low-pressure role — lead the next retro, own one agenda item in the all-hands. Don\'t reference the silence. Create a reason to re-engage, not a spotlight on the disengagement.',
     source: 'Kahn (1990) — Psychological conditions of personal engagement and disengagement at work',
     timestamp: '2026-05-17T14:00:00Z',
     read: false,
@@ -210,9 +210,9 @@ export const sensorAlerts: SensorAlert[] = [
     memberName: 'Priya Nair',
     triggeredBy: 'Elevated urgency language',
     summary:
-      'Urgency markers in Priya\'s messages are up 3x this week. This typically signals scope or deadline pressure, not a people problem.',
+      'Urgency language in Priya\'s messages is up 3x this week. "ASAP", "blocking", "need this now." This is rarely about the person — it\'s about a system that\'s putting pressure on them with no relief valve. Scope creep, unclear ownership, or a manager not removing blockers fast enough all show up here first.',
     intervention:
-      'Check in on workload before assuming emotional stress. A quick "anything blocking you this week?" in DM is enough. If she names a delivery issue, escalate blockers on her behalf — visible advocacy matters more than a conversation.',
+      'DM her this week: "Anything blocking you that I should be clearing?" If she names something, fix it before the next standup — publicly if possible. Visible advocacy changes what people feel safe saying.',
     source: 'Edmondson (1999) — Psychological safety and learning behavior in work teams',
     timestamp: '2026-05-17T16:45:00Z',
     read: true,
@@ -223,9 +223,9 @@ export const sensorAlerts: SensorAlert[] = [
     memberName: 'Sam Kowalski',
     triggeredBy: 'Reduced async communication',
     summary:
-      'Sam\'s daily message volume dropped by 68% over 5 days. As Engineering Lead, this likely impacts team unblocking speed.',
+      'Sam\'s message volume dropped 68% in 5 days. Two possibilities: he\'s finally getting deep work time (good), or he\'s pulling back because something in the environment isn\'t working (worth knowing). As Engineering Lead, his silence also creates a vacuum — the team may be stuck waiting on decisions he doesn\'t know they\'re waiting on.',
     intervention:
-      'This could be focus work (positive) or withdrawal (worth watching). Ask in your next 1:1 if he\'s had enough uninterrupted time to do deep work. If not, look at calendar load — leads are often the most over-meeting people on the team.',
+      'In your next 1:1, ask whether he\'s been getting enough uninterrupted time. If the answer is yes — great, protect it. If the answer is no, check his calendar. Leads are usually the most over-meeting people on the team, and nobody is going to fix that except you.',
     source: 'Newport (2016) — Deep Work; McKinsey Global Institute (2012) — meetings and productivity',
     timestamp: '2026-05-16T09:00:00Z',
     read: true,

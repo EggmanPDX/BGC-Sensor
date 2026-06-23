@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { 
-  Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip,
-  LineChart, Line, XAxis, YAxis, CartesianGrid
+import {
+  Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer,
+  LineChart, Line, Tooltip, Legend,
 } from 'recharts';
 import { AnalysisMetrics } from '../types';
 import { MetricReadout } from './MetricReadout';
@@ -10,127 +10,139 @@ interface DataVisualizerProps {
   metrics: AnalysisMetrics;
 }
 
+// Colors for sparkline lines (matching the HTML reference)
+const LINE_COLORS = {
+  Bandwidth: '#00668a',
+  Trust:     '#10b981',
+  Process:   '#f59e0b',
+  Morale:    '#6366f1',
+};
+
+function pctChange(a: number, b: number): string {
+  if (b === 0) return '0%';
+  const diff = Math.round(((a - b) / b) * 100);
+  return (diff >= 0 ? '+' : '') + diff + '%';
+}
+
 export const DataVisualizer: React.FC<DataVisualizerProps> = ({ metrics }) => {
   const [selectedMetric, setSelectedMetric] = useState<string | null>(null);
+  const hasRisk = metrics.radarData.some(m => m.A < 50);
 
   return (
-    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm h-full flex flex-col relative overflow-y-auto">
+    <section className="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
+
       {/* Header */}
-      <div className="mb-2 flex justify-between items-start">
+      <div className="flex justify-between items-center mb-lg">
         <div>
-            <h3 className="text-lg font-bold text-slate-800">Signal Strength</h3>
+          <p className="text-label-caps text-on-surface-variant uppercase">Team Dimensions</p>
+          <h3 className="text-headline-md">Signal Analysis</h3>
         </div>
-        <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase ${
-            metrics.radarData.some(m => m.A < 50) ? 'bg-brand-orange/10 text-brand-orange' : 'bg-emerald-100 text-emerald-600'
-        }`}>
-            {metrics.radarData.some(m => m.A < 50) ? 'Risk Detected' : 'Stable'}
-        </span>
+        <div className="flex gap-sm items-center">
+          <span className="flex items-center gap-xs px-sm py-xs bg-surface-container-high rounded-full text-label-caps text-on-surface-variant">
+            <span className="w-2 h-2 rounded-full bg-primary inline-block" /> CURRENT
+          </span>
+          <span className="flex items-center gap-xs px-sm py-xs border border-outline-variant rounded-full text-label-caps text-on-surface-variant">
+            <span className="w-2 h-2 rounded-full border border-primary inline-block" style={{ borderStyle: 'dashed' }} /> 7D AVG
+          </span>
+          <span className={`px-sm py-xs rounded text-label-caps font-bold ${
+            hasRisk ? 'bg-error-container text-on-error-container' : 'bg-surface-container-high text-on-surface-variant'
+          }`}>
+            {hasRisk ? 'Risk Detected' : 'Stable'}
+          </span>
+        </div>
       </div>
 
-      {/* Radar Chart */}
-      <div className="flex items-center gap-4 text-xs text-slate-500 mb-1">
-        <div className="flex items-center gap-1.5">
-          <div className="w-3 h-0.5 bg-brand-navy rounded"></div>
-          <span>Current</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div className="w-3 h-0.5 bg-slate-400 rounded" style={{ borderTop: '2px dashed #94a3b8', background: 'none', height: 0 }}></div>
-          <span>7-Day Avg</span>
-        </div>
-      </div>
-      <div className="h-[220px] w-full overflow-hidden">
-        <ResponsiveContainer width="100%" height="100%">
-          <RadarChart cx="50%" cy="50%" outerRadius="65%" data={metrics.radarData}>
-            <PolarGrid stroke="#e2e8f0" />
-            <PolarAngleAxis dataKey="subject" tick={{ fill: '#64748b', fontSize: 11, fontWeight: 600 }} />
-            <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-            <Radar
-              name="Current"
-              dataKey="A"
-              stroke="#03588C"
-              strokeWidth={2}
-              fill="#03588C"
-              fillOpacity={0.2}
-            />
-            <Radar
-              name="7-Day Avg"
-              dataKey="B"
-              stroke="#94a3b8"
-              strokeWidth={2}
-              strokeDasharray="4 4"
-              fill="#94a3b8"
-              fillOpacity={0.1}
-            />
-            <Tooltip
-                contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)', fontSize: '12px' }}
-                itemStyle={{ color: '#1e293b', fontWeight: 'bold' }}
-            />
-          </RadarChart>
-        </ResponsiveContainer>
-      </div>
+      {/* Radar + Metrics grid */}
+      <div className="flex flex-col md:flex-row gap-xl items-start">
 
-      {/* Current Metrics Grid - Interactive */}
-      <div className="grid grid-cols-2 gap-3 mt-2 mb-6">
-        {metrics.radarData.map((metric) => (
-            <button 
-                key={metric.subject} 
-                onClick={() => setSelectedMetric(metric.subject)}
-                className="flex justify-between items-center border-b border-slate-50 pb-1 group hover:bg-slate-50 transition-colors rounded px-2 py-1 cursor-pointer text-left"
+        {/* Radar chart — open rectangular container so labels never clip */}
+        <div className="radar-grid shrink-0 w-72 h-64 rounded-xl border border-outline-variant">
+          <ResponsiveContainer width="100%" height="100%">
+            <RadarChart
+              cx="50%" cy="50%"
+              outerRadius="58%"
+              data={metrics.radarData}
+              margin={{ top: 20, right: 30, bottom: 20, left: 30 }}
             >
-                <div className="flex items-center gap-1">
-                    <span className="text-xs text-slate-500 group-hover:text-brand-navy font-medium transition-colors">{metric.subject}</span>
-                    <svg className="w-3 h-3 text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <PolarGrid stroke="#c6c6cd" />
+              <PolarAngleAxis
+                dataKey="subject"
+                tick={{ fill: '#45464d', fontSize: 11, fontWeight: 700, letterSpacing: '0.04em' }}
+              />
+              <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
+              <Tooltip
+                contentStyle={{ borderRadius: '6px', border: '1px solid #c6c6cd', fontSize: '12px', fontFamily: 'Hanken Grotesk' }}
+                formatter={(val: number, name: string) => [`${val}/100`, name]}
+              />
+              <Radar name="Current" dataKey="A" stroke="#000000" strokeWidth={2} fill="#000000" fillOpacity={0.07} />
+              <Radar name="7-Day Avg" dataKey="B" stroke="#00668a" strokeWidth={1.5} strokeDasharray="5 3" fill="#00668a" fillOpacity={0.04} />
+            </RadarChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* 2×2 metrics grid — each card is a button that opens MetricReadout */}
+        <div className="flex-grow grid grid-cols-2 gap-md w-full">
+          {metrics.radarData.map(metric => {
+            const change = pctChange(metric.A, metric.B);
+            const isDown = metric.A < metric.B;
+            return (
+              <button
+                key={metric.subject}
+                onClick={() => setSelectedMetric(metric.subject)}
+                className="p-md bg-surface-container-low rounded-lg text-left hover:bg-surface-container transition-colors group"
+                title={`Click to explore ${metric.subject} in detail`}
+              >
+                <div className="flex justify-between items-start mb-xs">
+                  <p className="text-label-caps text-on-surface-variant">{metric.subject.toUpperCase()}</p>
+                  <span className={`text-label-caps font-bold ${isDown ? 'text-error' : 'text-secondary'}`}>
+                    {change}
+                  </span>
                 </div>
-                <div className="text-right">
-                    <span className={`text-xs font-bold block ${
-                        metric.A < 50 ? 'text-brand-orange' : metric.A < 75 ? 'text-brand-gold' : 'text-emerald-600'
-                    }`}>
-                        {metric.A}
-                    </span>
-                    <span className="text-xs text-slate-400">Avg: {metric.B}</span>
-                </div>
-            </button>
-        ))}
+                <p className="text-display-lg font-data-mono">{metric.A}</p>
+                <p className="text-label-caps text-on-surface-variant/60 mt-xs group-hover:text-secondary transition-colors">
+                  → details
+                </p>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Historical Trend Chart */}
-      <div className="pt-4 border-t border-slate-100 flex-grow flex flex-col">
-        <div className="flex justify-between items-center mb-3">
-            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">7-Day Trend</h4>
+      {/* Sparkline trend */}
+      <div className="mt-lg pt-lg border-t border-outline-variant">
+        <div className="flex justify-between items-center mb-sm">
+          <p className="text-label-caps text-on-surface-variant uppercase">7-Day Trend</p>
+          <div className="flex gap-md">
+            {(Object.entries(LINE_COLORS) as [string, string][]).map(([key, color]) => (
+              <span key={key} className="flex items-center gap-xs text-label-caps text-on-surface-variant/60">
+                <span className="w-3 h-0.5 inline-block rounded" style={{ background: color }} />
+                {key}
+              </span>
+            ))}
+          </div>
         </div>
-        <div className="w-full h-[140px] overflow-hidden">
-            <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={metrics.trends}>
-                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9"/>
-                    <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{fontSize: 9, fill: '#94a3b8'}} />
-                    <YAxis hide domain={[0, 100]} />
-                    <Tooltip 
-                        contentStyle={{ borderRadius: '8px', border: '1px solid #e2e8f0', fontSize: '11px' }}
-                    />
-                    <Line type="monotone" dataKey="Bandwidth" stroke="#F26835" strokeWidth={2} dot={false} activeDot={{r: 4}} />
-                    <Line type="monotone" dataKey="Trust" stroke="#D99923" strokeWidth={2} dot={false} activeDot={{r: 4}} />
-                    <Line type="monotone" dataKey="Process" stroke="#049DD9" strokeWidth={2} dot={false} activeDot={{r: 4}} />
-                    <Line type="monotone" dataKey="Morale" stroke="#10b981" strokeWidth={2} dot={false} activeDot={{r: 4}} />
-                </LineChart>
-            </ResponsiveContainer>
-        </div>
-        <div className="flex justify-between mt-2 px-2">
-             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-brand-orange"></div><span className="text-xs text-slate-500">Bandwidth</span></div>
-             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-brand-gold"></div><span className="text-xs text-slate-500">Trust</span></div>
-             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-brand-blue"></div><span className="text-xs text-slate-500">Process</span></div>
-             <div className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-emerald-500"></div><span className="text-xs text-slate-500">Morale</span></div>
+        <div className="h-16 w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={metrics.trends} margin={{ top: 2, right: 0, bottom: 0, left: 0 }}>
+              <Tooltip
+                contentStyle={{ borderRadius: '4px', border: '1px solid #c6c6cd', fontSize: '11px', fontFamily: 'Hanken Grotesk' }}
+              />
+              {(Object.entries(LINE_COLORS) as [string, string][]).map(([key, color]) => (
+                <Line key={key} type="monotone" dataKey={key} stroke={color} strokeWidth={1.5} dot={false} activeDot={{ r: 3 }} />
+              ))}
+            </LineChart>
+          </ResponsiveContainer>
         </div>
       </div>
 
-      {/* Metric Readout Modal */}
       {selectedMetric && (
-        <MetricReadout 
-            metric={selectedMetric}
-            score={metrics.radarData.find(m => m.subject === selectedMetric)?.A || 0}
-            trendData={metrics.trends}
-            onClose={() => setSelectedMetric(null)}
+        <MetricReadout
+          metric={selectedMetric}
+          score={metrics.radarData.find(m => m.subject === selectedMetric)?.A || 0}
+          trendData={metrics.trends}
+          onClose={() => setSelectedMetric(null)}
         />
       )}
-    </div>
+    </section>
   );
 };

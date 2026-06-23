@@ -1,53 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sensor - Team Radar</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                navy: '#03588C',
-                blue: '#049DD9',
-                gold: '#D99923',
-                orange: '#F26835',
-              }
-            }
+<html class="light" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sensor.OS — Team Health Monitor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            // Legacy brand tokens (used by charts + inline components)
+            brand: {
+              darknavy: '#0B1E35',
+              navy:     '#03588C',
+              blue:     '#049DD9',
+              gold:     '#D99923',
+              orange:   '#F26835',
+            },
+            // Design-system surface tokens
+            "surface-bright":             "#f7f9fb",
+            "inverse-on-surface":         "#eff1f3",
+            "tertiary":                   "#000000",
+            "on-secondary-fixed":         "#001e2c",
+            "inverse-surface":            "#2d3133",
+            "primary-container":          "#131b2e",
+            "background":                 "#f7f9fb",
+            "surface-container-highest":  "#e0e3e5",
+            "primary-fixed-dim":          "#bec6e0",
+            "on-tertiary":                "#ffffff",
+            "primary":                    "#000000",
+            "surface-tint":               "#565e74",
+            "secondary":                  "#00668a",
+            "on-primary-fixed":           "#131b2e",
+            "on-primary-container":       "#7c839b",
+            "error-container":            "#ffdad6",
+            "error":                      "#ba1a1a",
+            "on-tertiary-container":      "#75859d",
+            "on-tertiary-fixed":          "#0b1c30",
+            "outline":                    "#76777d",
+            "on-error":                   "#ffffff",
+            "tertiary-container":         "#0b1c30",
+            "primary-fixed":              "#dae2fd",
+            "surface-container-high":     "#e6e8ea",
+            "surface-container-lowest":   "#ffffff",
+            "surface":                    "#f7f9fb",
+            "on-surface":                 "#191c1e",
+            "on-error-container":         "#93000a",
+            "secondary-fixed":            "#c4e7ff",
+            "on-secondary-fixed-variant": "#004c69",
+            "tertiary-fixed-dim":         "#b7c8e1",
+            "on-background":              "#191c1e",
+            "secondary-container":        "#40c2fd",
+            "on-primary-fixed-variant":   "#3f465c",
+            "surface-variant":            "#e0e3e5",
+            "surface-container-low":      "#f2f4f6",
+            "on-primary":                 "#ffffff",
+            "outline-variant":            "#c6c6cd",
+            "inverse-primary":            "#bec6e0",
+            "on-tertiary-fixed-variant":  "#38485d",
+            "on-secondary":               "#ffffff",
+            "surface-container":          "#eceef0",
+            "tertiary-fixed":             "#d3e4fe",
+            "on-surface-variant":         "#45464d",
+            "secondary-fixed-dim":        "#7bd0ff",
+            "on-secondary-container":     "#004d6a",
+            "surface-dim":                "#d8dadc"
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg:      "0.25rem",
+            xl:      "0.5rem",
+            full:    "0.75rem"
+          },
+          spacing: {
+            xs:     "4px",
+            base:   "4px",
+            sm:     "8px",
+            md:     "16px",
+            lg:     "24px",
+            xl:     "32px",
+            gutter: "20px",
+            margin: "24px"
+          },
+          fontFamily: {
+            "body-md":     ["Hanken Grotesk", "sans-serif"],
+            "headline-md": ["Hanken Grotesk", "sans-serif"],
+            "label-caps":  ["Hanken Grotesk", "sans-serif"],
+            "data-mono":   ["JetBrains Mono", "monospace"],
+            "body-sm":     ["Hanken Grotesk", "sans-serif"],
+            "display-lg":  ["Hanken Grotesk", "sans-serif"],
+            "headline-sm": ["Hanken Grotesk", "sans-serif"]
+          },
+          fontSize: {
+            "body-md":     ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "headline-md": ["20px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "label-caps":  ["11px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "700" }],
+            "data-mono":   ["12px", { lineHeight: "16px", fontWeight: "500" }],
+            "body-sm":     ["13px", { lineHeight: "18px", fontWeight: "400" }],
+            "display-lg":  ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-sm": ["16px", { lineHeight: "24px", fontWeight: "600" }]
           }
         }
       }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      body {
-        font-family: 'Inter', sans-serif;
-        background-color: #f8fafc;
-      }
-      .glass-panel {
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(226, 232, 240, 0.8);
-      }
-    </style>
+    }
+  </script>
+  <style>
+    body { font-family: 'Hanken Grotesk', sans-serif; }
+    .radar-grid {
+      background-image: radial-gradient(circle, #e2e8f0 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .custom-scroll::-webkit-scrollbar { width: 4px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 20px; display: inline-block; line-height: 1; text-transform: none; letter-spacing: normal; word-wrap: normal; white-space: nowrap; direction: ltr; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
   <script type="importmap">
 {
   "imports": {
     "recharts": "https://aistudiocdn.com/recharts@^3.4.1",
     "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react/":     "https://aistudiocdn.com/react@^19.2.0/",
+    "react":      "https://aistudiocdn.com/react@^19.2.0",
     "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
   }
 }
-</script>
-<link rel="stylesheet" href="/index.css">
+  </script>
 </head>
-  <body>
-    <div id="root"></div>
+<body class="overflow-hidden">
+  <div id="root"></div>
   <script type="module" src="/index.tsx"></script>
 </body>
 </html>

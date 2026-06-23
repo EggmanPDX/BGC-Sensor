@@ -55,6 +55,8 @@ const alertMeta: Array<{
   title: string;
   strategy: string;
   doNotSay: string;
+  sourceTitle: string;
+  sourceUrl: string;
 }> = [
   {
     severity: 'Critical',
@@ -62,6 +64,8 @@ const alertMeta: Array<{
     title: 'Burnout Risk: After-Hours Overwork',
     strategy: 'The Practice of Subtraction',
     doNotSay: '"Are you okay?" shifts the burden of solution to the stressed employee.',
+    sourceTitle: 'Essentialism: The Disciplined Pursuit of Less — Greg McKeown',
+    sourceUrl: 'https://www.amazon.com/Essentialism-Disciplined-Pursuit-Greg-McKeown/dp/0804137382',
   },
   {
     severity: 'Warning',
@@ -69,6 +73,8 @@ const alertMeta: Array<{
     title: 'Disengagement Detected: Public Channel Withdrawal',
     strategy: 'The Practice of Vulnerability',
     doNotSay: '"Please post more in public channels." is nagging — it signals surveillance.',
+    sourceTitle: 'The Five Dysfunctions of a Team — Patrick Lencioni',
+    sourceUrl: 'https://www.amazon.com/Five-Dysfunctions-Team-Leadership-Fable/dp/0787960756',
   },
   {
     severity: 'Info',
@@ -76,6 +82,8 @@ const alertMeta: Array<{
     title: 'Early Signal: Urgency Language Spike',
     strategy: 'The Practice of Friction Hunting',
     doNotSay: '"Are you stressed?" assumes emotion before confirming whether the issue is systemic.',
+    sourceTitle: 'High-Performing Teams Need Psychological Safety — Harvard Business Review',
+    sourceUrl: 'https://hbr.org/2017/08/high-performing-teams-need-psychological-safety-heres-how-to-create-it',
   },
   {
     severity: 'Info',
@@ -83,6 +91,8 @@ const alertMeta: Array<{
     title: 'Watch: Reduced Async Communication',
     strategy: 'The Practice of Vulnerability',
     doNotSay: '"You need to communicate more." is nagging and ignores legitimate deep-work patterns.',
+    sourceTitle: 'The Neuroscience of Trust — Harvard Business Review',
+    sourceUrl: 'https://hbr.org/2017/01/the-neuroscience-of-trust',
   },
 ];
 
@@ -91,6 +101,7 @@ export const adaptAlerts = (): SensorAlert[] =>
     const meta = alertMeta[i] ?? alertMeta[alertMeta.length - 1];
     return {
       id: a.id,
+      memberId: a.memberId,
       severity: meta.severity,
       pattern: meta.pattern,
       title: meta.title,
@@ -98,6 +109,8 @@ export const adaptAlerts = (): SensorAlert[] =>
       recommendation: {
         strategy: meta.strategy,
         script: a.intervention,
+        sourceTitle: meta.sourceTitle,
+        sourceUrl: meta.sourceUrl,
       },
       guardrails: {
         doNotSay: meta.doNotSay,

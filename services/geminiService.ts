@@ -51,6 +51,14 @@ const SYSTEM_INSTRUCTION = `
     Privacy Protocol:
     - If specific members are flagged, refer to them by ROLE (e.g., "The Designer"). NEVER use names.
 
+    Citation Requirement:
+    Every recommendation MUST cite a real, well-known leadership source that directly backs the intervention. Use ONLY these trusted domains:
+    - hbr.org — Harvard Business Review articles (e.g. "The Neuroscience of Trust", "High-Performing Teams Need Psychological Safety. Here's How to Create It")
+    - amazon.com — Books (e.g. "Essentialism" by Greg McKeown, "The Five Dysfunctions of a Team" by Patrick Lencioni, "The Fearless Organization" by Amy Edmondson, "Drive" by Daniel Pink)
+    - sloanreview.mit.edu — MIT Sloan Management Review
+    - mckinsey.com — McKinsey & Company insights
+    Pick the source that most directly justifies YOUR specific intervention strategy.
+
     Output Format:
     Respond with a JSON array of exactly 2 alert objects. Each object must have these fields:
     - id: string (unique, e.g. "alert-1")
@@ -58,7 +66,7 @@ const SYSTEM_INSTRUCTION = `
     - pattern: string (pattern name)
     - title: string
     - description: string
-    - recommendation: { strategy: string, script: string }
+    - recommendation: { strategy: string, script: string, sourceTitle: string, sourceUrl: string }
     - guardrails: { doNotSay: string }
 
     Respond with ONLY the JSON array, no other text.

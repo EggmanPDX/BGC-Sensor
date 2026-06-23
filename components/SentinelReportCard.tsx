@@ -1,6 +1,5 @@
-
-import React from 'react';
-import { SensorAlert } from '../types';
+import React, { useState } from 'react';
+import { SensorAlert, PatternType } from '../types';
 import { aggregator } from '../services/connectors/SourceAggregator';
 import { PLATFORM_BADGE } from '../utils/platformBadges';
 
@@ -10,68 +9,158 @@ interface AlertCardProps {
   alert: SensorAlert;
 }
 
+const PATTERN_ICON: Record<string, string> = {
+  [PatternType.MIDNIGHT_OIL]:  'bedtime',
+  [PatternType.RADIO_SILENCE]: 'person_off',
+  [PatternType.HELP_DESK]:     'priority_high',
+  [PatternType.HEALTHY_FLOW]:  'check_circle',
+  [PatternType.UNKNOWN]:       'help',
+};
+
 export const AlertCard: React.FC<AlertCardProps> = ({ alert }) => {
   const isCritical = alert.severity === 'Critical';
+  const isWarning  = alert.severity === 'Warning';
+
+  const [isOpen, setOpen]       = useState(isCritical); // critical alerts open by default
+  const [script, setScript]     = useState(alert.recommendation.script);
+  const [isEditing, setEditing] = useState(false);
+  const [slackState, setSlack]  = useState<'idle' | 'sent'>('idle');
+
+  const handleSlack = async () => {
+    await navigator.clipboard.writeText(script).catch(() => {});
+    setSlack('sent');
+    window.open('slack://', '_blank');
+    setTimeout(() => setSlack('idle'), 3000);
+  };
+
+  const iconBg    = isCritical ? 'bg-error-container text-on-error-container' : isWarning ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container-high text-on-surface-variant';
+  const patternIcon = PATTERN_ICON[alert.pattern] ?? 'notifications';
 
   return (
-    <div className={`rounded-xl border p-5 mb-4 transition-all duration-500 animate-in slide-in-from-right-4 ${
-        isCritical ? 'bg-white border-red-100 shadow-sm' : 'bg-white border-slate-200 shadow-sm'
+    <div className={`rounded-xl border-2 overflow-hidden transition-all ${
+      isCritical
+        ? 'border-error'
+        : isWarning
+          ? 'border-secondary'
+          : 'border-outline-variant'
     }`}>
-      
-      {/* Header */}
-      <div className="flex justify-between items-start mb-3">
-        <div className="flex items-center gap-2">
-            {isCritical ? (
-                <div className="w-6 h-6 rounded-full shrink-0 bg-brand-orange/10 flex items-center justify-center">
-                    <div className="w-2 h-2 bg-brand-orange rounded-full animate-pulse"></div>
-                </div>
-            ) : (
-                <div className="w-6 h-6 rounded-full shrink-0 bg-brand-gold/10 flex items-center justify-center">
-                    <div className="w-2 h-2 bg-brand-gold rounded-full animate-pulse"></div>
-                </div>
-            )}
-            <div>
-                <h4 className="text-sm font-bold text-slate-900">{alert.title}</h4>
-                <p className="text-xs text-slate-500 uppercase tracking-wider">{alert.pattern}</p>
-            </div>
+
+      {/* Card Header — always visible, click to expand/collapse */}
+      <button
+        onClick={() => setOpen(o => !o)}
+        className="w-full p-md flex items-start gap-md bg-surface-container-lowest text-left hover:bg-surface-container-low transition-colors"
+      >
+        <div className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center ${iconBg}`}>
+          <span className="material-symbols-outlined text-[20px]">{patternIcon}</span>
         </div>
-        <span className={`text-xs font-bold px-2 py-0.5 rounded uppercase ${
-            isCritical ? 'bg-brand-orange/10 text-brand-orange' : 'bg-brand-gold/10 text-brand-gold'
-        }`}>
-            {alert.severity}
-        </span>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-start justify-between gap-sm">
+            <h4 className="text-body-sm font-bold text-on-surface leading-tight">{alert.title}</h4>
+            <div className="flex items-center gap-xs shrink-0">
+              <span className={`text-label-caps font-bold px-sm py-xs rounded uppercase ${
+                isCritical
+                  ? 'bg-error-container text-on-error-container'
+                  : isWarning
+                    ? 'bg-secondary-container text-on-secondary-container'
+                    : 'bg-surface-container-high text-on-surface-variant'
+              }`}>
+                {alert.severity}
+              </span>
+              <span className={`material-symbols-outlined text-[16px] text-on-surface-variant transition-transform ${isOpen ? 'rotate-180' : ''}`}>
+                expand_more
+              </span>
+            </div>
+          </div>
+          <p className="text-label-caps text-on-surface-variant uppercase mt-xs">{alert.pattern}</p>
+        </div>
+      </button>
+
+      {/* Collapsible body */}
+      {isOpen && <>
+      {/* Diagnostic */}
+      <div className="px-md pb-md bg-surface-container-lowest">
+        <p className="text-body-sm text-on-surface-variant italic leading-relaxed">
+          {alert.description}
+        </p>
       </div>
 
-      {/* Diagnostic */}
-      <p className="text-xs text-slate-600 mb-4 leading-relaxed border-l-2 border-slate-200 pl-3">
-        {alert.description}
-      </p>
-
-      {/* Intervention */}
-      <div className="bg-slate-50 rounded-lg p-4 border border-slate-100">
-        <div className="flex items-center gap-2 mb-2">
-            <svg className="w-3 h-3 text-brand-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-            <span className="text-xs font-semibold text-brand-navy uppercase">Intervention: {alert.recommendation.strategy}</span>
-        </div>
-        
-        <div className="bg-white border border-brand-blue/20 rounded p-3 mb-2">
-            <p className="text-sm text-slate-800 font-medium font-sans">"{alert.recommendation.script}"</p>
-        </div>
-        
-        <div className="flex items-start gap-1.5 mt-2 text-xs text-brand-orange">
-            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
-            <span className="uppercase font-bold">Avoid:</span> {alert.guardrails.doNotSay}
+      {/* Proposed Plan */}
+      <div className="bg-surface-container-low border-t border-outline-variant p-md space-y-md">
+        <div>
+          <p className="text-label-caps text-on-surface-variant uppercase mb-xs">Proposed Plan</p>
+          <p className="text-body-sm font-bold text-on-surface">{alert.recommendation.strategy}</p>
         </div>
 
-        {/* Signal source footer */}
-        <div className="mt-3 pt-3 border-t border-white/5 flex items-center gap-2">
-          <span className="text-slate-600 text-[10px] uppercase tracking-wide">Signal sources</span>
-          <div className="flex gap-1">
+        {/* Editable script */}
+        {isEditing ? (
+          <div>
+            <textarea
+              autoFocus
+              value={script}
+              onChange={e => setScript(e.target.value)}
+              className="w-full text-body-sm text-on-surface bg-surface-container-lowest border border-secondary rounded-lg p-md resize-none focus:outline-none focus:ring-1 focus:ring-secondary leading-relaxed"
+              rows={4}
+            />
+            <div className="flex gap-sm mt-sm">
+              <button
+                onClick={() => setEditing(false)}
+                className="text-label-caps font-bold px-md py-xs bg-primary text-on-primary rounded hover:opacity-80 transition-opacity"
+              >
+                Save
+              </button>
+              <button
+                onClick={() => { setScript(alert.recommendation.script); setEditing(false); }}
+                className="text-label-caps font-bold px-md py-xs border border-outline-variant text-on-surface-variant rounded hover:bg-surface-container-high transition-colors"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            onClick={() => setEditing(true)}
+            title="Click to edit script"
+            className="w-full text-left bg-surface-container-lowest border border-outline-variant rounded-lg p-md group hover:border-secondary transition-colors cursor-text"
+          >
+            <p className="text-body-sm text-on-surface italic leading-relaxed">"{script}"</p>
+            <span className="text-label-caps text-on-surface-variant/60 group-hover:text-secondary transition-colors mt-xs block">
+              CLICK TO EDIT
+            </span>
+          </button>
+        )}
+
+        {/* Guardrail */}
+        <div className="flex items-start gap-xs">
+          <span className="material-symbols-outlined text-[14px] text-error shrink-0 mt-0.5">warning</span>
+          <p className="text-label-caps text-on-surface-variant">
+            <span className="text-error font-bold">AVOID: </span>
+            {alert.guardrails.doNotSay}
+          </p>
+        </div>
+
+        {/* Citation */}
+        {alert.recommendation.sourceTitle && alert.recommendation.sourceUrl && (
+          <div className="flex items-center gap-xs pt-xs border-t border-outline-variant">
+            <span className="material-symbols-outlined text-[14px] text-on-surface-variant shrink-0">menu_book</span>
+            <a
+              href={alert.recommendation.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-label-caps text-secondary hover:text-on-surface underline underline-offset-2 transition-colors"
+            >
+              {alert.recommendation.sourceTitle}
+            </a>
+          </div>
+        )}
+
+        {/* Signal sources */}
+        <div className="flex items-center gap-sm pt-xs border-t border-outline-variant">
+          <span className="text-label-caps text-on-surface-variant shrink-0">SIGNALS</span>
+          <div className="flex gap-xs flex-wrap">
             {CONNECTOR_SUMMARIES.map(s => (
               <span
                 key={s.platform}
-                title={s.displayName}
-                className={`inline-flex items-center justify-center w-4 h-4 rounded text-[9px] font-bold border ${PLATFORM_BADGE[s.platform].className}`}
+                className={`px-sm py-xs rounded text-label-caps font-bold border ${PLATFORM_BADGE[s.platform].className}`}
               >
                 {PLATFORM_BADGE[s.platform].label}
               </span>
@@ -79,6 +168,39 @@ export const AlertCard: React.FC<AlertCardProps> = ({ alert }) => {
           </div>
         </div>
       </div>
+
+      {/* Action row */}
+      <div className="flex gap-sm px-md py-md bg-surface-container-lowest border-t border-outline-variant">
+        <button
+          onClick={handleSlack}
+          disabled={slackState === 'sent'}
+          className={`flex-1 flex items-center justify-center gap-xs py-sm rounded-lg text-label-caps font-bold uppercase transition-all active:scale-95 ${
+            slackState === 'sent'
+              ? 'bg-surface-container-high text-secondary cursor-default'
+              : 'bg-secondary text-on-secondary hover:opacity-90'
+          }`}
+        >
+          {slackState === 'sent' ? (
+            <>
+              <span className="material-symbols-outlined text-[14px]">check</span>
+              Copied — Paste in Slack
+            </>
+          ) : (
+            <>
+              <span className="material-symbols-outlined text-[14px]">send</span>
+              Execute via Slack
+            </>
+          )}
+        </button>
+        <button
+          onClick={() => setEditing(true)}
+          className="px-md py-sm rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high text-label-caps font-bold uppercase transition-colors"
+        >
+          Modify
+        </button>
+      </div>
+      </>}
+
     </div>
   );
 };

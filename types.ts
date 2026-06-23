@@ -70,6 +70,7 @@ export interface AnalysisMetrics {
 
 export interface SensorAlert {
   id: string;
+  memberId: string;       // links alert to specific team member
   severity: 'Critical' | 'Warning' | 'Info';
   pattern: PatternType;
   title: string;
@@ -77,6 +78,8 @@ export interface SensorAlert {
   recommendation: { // The Intervention
     strategy: string;
     script: string;
+    sourceTitle: string;
+    sourceUrl: string;
   };
   guardrails: {
     doNotSay: string;
