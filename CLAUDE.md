@@ -1,5 +1,5 @@
 # CLAUDE.md — BGC-Sensor
-# Path: /Users/greggeiler/Developer/BGC-Sensor
+
 
 ## Project Identity
 React 19 / TypeScript / Vite / Recharts / @google/genai (Gemini).
@@ -7,13 +7,13 @@ Always-on team monitoring dashboard. Simulates a live signal stream, analyzes th
 
 ## Dev Server
 ```bash
-cd /Users/greggeiler/Developer/BGC-Sensor && npm run dev
+npm run dev
 ```
 
 ## Git
 ```bash
-git -C /Users/greggeiler/Developer/BGC-Sensor pull --rebase && \
-git -C /Users/greggeiler/Developer/BGC-Sensor push -u origin main
+pull --rebase && \
+push -u origin main
 ```
 
 ## Key Files
